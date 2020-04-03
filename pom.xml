@@ -1890,6 +1890,11 @@
                 <type>jar</type>
                 <version>${google.guava.version}</version>
             </dependency>
+            <dependency>
+                <groupId>org.wso2.is</groupId>
+                <artifactId>org.wso2.carbon.identity.test.integration.service</artifactId>
+                <version>${project.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
