@@ -52,6 +52,15 @@ public class UUIDUserManagerInitializerTestCase extends ISIntegrationTest {
 
         File directory = new File(getISResourceLocation() + File.separator + "userMgt");
 
+        log.info("Directory file path: " + directory.getAbsolutePath());
+        if (directory.listFiles() != null) {
+            for (File file : directory.listFiles()) {
+                log.info("File in directory: " + file.getAbsolutePath());
+            }
+        } else {
+            log.info("Directory file path does not contain any files");
+        }
+
         String pattern = "^(\\w*\\W)*(test\\.integration\\.service)(\\w*\\W)*(jar)";
         FileFilter filter = new RegexFileFilter(pattern);
         File [] files = directory.listFiles(filter);
