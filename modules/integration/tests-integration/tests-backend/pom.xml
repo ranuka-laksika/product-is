@@ -583,7 +583,7 @@
                         </goals>
                         <configuration>
                             <outputDirectory>
-                                ${basedir}/src/test/resources/artifacts/IS/userMgt/
+                                ${basedir}/target/test-classes/samples/userMgt/
                             </outputDirectory>
                             <resources>
                                 <resource>
