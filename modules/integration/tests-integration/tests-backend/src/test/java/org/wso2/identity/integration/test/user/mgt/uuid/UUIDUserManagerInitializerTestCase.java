@@ -28,6 +28,7 @@ import org.wso2.identity.integration.common.utils.ISIntegrationTest;
 
 import java.io.File;
 import java.io.FileFilter;
+import java.net.URL;
 
 public class UUIDUserManagerInitializerTestCase extends ISIntegrationTest {
 
@@ -50,7 +51,8 @@ public class UUIDUserManagerInitializerTestCase extends ISIntegrationTest {
 
     private File getServiceJar() throws Exception {
 
-        File directory = new File(getISResourceLocation() + File.separator + "userMgt");
+        URL serviceJar = getClass().getResource("/samples/userMgt/");
+        File directory = new File(serviceJar.getPath());
 
         log.info("Directory file path: " + directory.getAbsolutePath());
         if (directory.listFiles() != null) {
