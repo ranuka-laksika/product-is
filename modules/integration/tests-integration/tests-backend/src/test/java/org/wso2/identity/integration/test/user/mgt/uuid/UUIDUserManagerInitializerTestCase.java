@@ -51,28 +51,11 @@ public class UUIDUserManagerInitializerTestCase extends ISIntegrationTest {
 
     private File getServiceJar() throws Exception {
 
-        URL serviceJar = getClass().getResource("/samples/userMgt/");
-        File directory = new File(serviceJar.getPath());
-
-        log.info("Directory file path: " + directory.getAbsolutePath());
-        if (directory.listFiles() != null) {
-            for (File file : directory.listFiles()) {
-                log.info("File in directory: " + file.getAbsolutePath());
-            }
-        } else {
-            log.info("Directory file path does not contain any files");
-        }
-
-        String pattern = "^(\\w*\\W)*(test\\.integration\\.service)(\\w*\\W)*(jar)";
-        FileFilter filter = new RegexFileFilter(pattern);
-        File [] files = directory.listFiles(filter);
-
-        if (files == null || files.length == 0) {
-            log.error("Unable to find the services JAR file.");
-            throw new Exception("Cannot find the services JAR file.");
-        }
-
-        return files[0];
+        URL serviceJar = getClass().getResource(
+                ISIntegrationTest.URL_SEPARATOR + "samples" + ISIntegrationTest.URL_SEPARATOR +
+                        "userMgt" + ISIntegrationTest.URL_SEPARATOR +
+                        "org.wso2.carbon.identity.test.integration.service.jar");
+        return new File(serviceJar.getPath());
     }
 
     @AfterTest
