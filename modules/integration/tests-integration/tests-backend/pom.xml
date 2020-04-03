@@ -391,6 +391,28 @@
                             </artifactItems>
                         </configuration>
                     </execution>
+                    <execution>
+                        <id>copy-resources-dropins</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>copy</goal>
+                        </goals>
+                        <configuration>
+                            <artifactItems>
+                                <artifactItem>
+                                    <groupId>org.wso2.is</groupId>
+                                    <artifactId>org.wso2.carbon.identity.test.integration.service</artifactId>
+                                    <version>${project.version}</version>
+                                    <type>jar</type>
+                                    <overWrite>false</overWrite>
+                                    <outputDirectory>
+                                        ${basedir}/target/test-classes/samples/userMgt/
+                                    </outputDirectory>
+                                    <destFileName>org.wso2.carbon.identity.test.integration.service.jar</destFileName>
+                                </artifactItem>
+                            </artifactItems>
+                        </configuration>
+                    </execution>
                 </executions>
             </plugin>
             <plugin>
@@ -570,26 +592,6 @@
                                     </directory>
                                     <includes>
                                         <include>**/*.mar</include>
-                                    </includes>
-                                </resource>
-                            </resources>
-                        </configuration>
-                    </execution>
-                    <execution>
-                        <id>copy-resources-dropins</id>
-                        <phase>compile</phase>
-                        <goals>
-                            <goal>copy-resources</goal>
-                        </goals>
-                        <configuration>
-                            <outputDirectory>
-                                ${basedir}/target/test-classes/samples/userMgt/
-                            </outputDirectory>
-                            <resources>
-                                <resource>
-                                    <directory>${basedir}/../../tests-common/admin-services/target</directory>
-                                    <includes>
-                                        <include>**/org.wso2.carbon.identity.test.integration.service-${project.version}.jar</include>
                                     </includes>
                                 </resource>
                             </resources>
