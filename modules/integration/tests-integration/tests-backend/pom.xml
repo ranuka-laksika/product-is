@@ -406,7 +406,7 @@
                                     <type>jar</type>
                                     <overWrite>false</overWrite>
                                     <outputDirectory>
-                                        ${basedir}/target/test-classes/samples/userMgt/
+                                        ${basedir}/target/test-classes/samples/userMgt
                                     </outputDirectory>
                                     <destFileName>org.wso2.carbon.identity.test.integration.service.jar</destFileName>
                                 </artifactItem>
