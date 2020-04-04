@@ -45,6 +45,7 @@
         <module>modules/distribution</module>
         <module>modules/styles</module>
         <module>modules/samples</module>
+        <module>modules/tests-utils</module>
         <module>modules/integration</module>
     </modules>
 
