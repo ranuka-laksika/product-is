@@ -420,6 +420,8 @@
   "identity_mgt.password_reset_challenge_questions.enable_recaptcha": true,
   "identity_mgt.password_reset_challenge_questions.failures_before_recaptcha": "2",
   "identity_mgt.password_reset_challenge_questions.question_separator": "!",
+  "identity_mgt.password_reset_challenge_questions.answer_regex": ".*",
+  "identity_mgt.password_reset_challenge_questions.enforce_answer_uniqueness": false,
   "identity_mgt.password_reset_by_admin.enable_emailed_link_based_reset": false,
   "identity_mgt.password_reset_by_admin.enable_emailed_otp_based_reset": false,
   "identity_mgt.password_reset_by_admin.enable_offline_otp_based_reset": false,
@@ -963,6 +965,11 @@
   "identity_mgt.events.schemes.\u0027default.notification.sender\u0027.module_index": "20",
   "identity_mgt.events.schemes.\u0027default.notification.sender\u0027.subscriptions": [
     "TRIGGER_SMS_NOTIFICATION"
+  ],
+  "identity_mgt.events.schemes.challengeAnswerValidation.module_index": "21",
+  "identity_mgt.events.schemes.challengeAnswerValidation.subscriptions": [
+    "PRE_SET_CHALLENGE_QUESTION_ANSWERS",
+    "POST_SET_CHALLENGE_QUESTION_ANSWERS"
   ],
   "identity_mgt.events.schemes.\u0027default.notification.sender\u0027.properties.\u0027subscription.TRIGGER_SMS_NOTIFICATION.stream\u0027": "id_gov_sms_notify_stream:1.0.0",
   "identity_mgt.events.schemes.\u0027default.notification.sender\u0027.properties.\u0027subscription.TRIGGER_SMS_NOTIFICATION.claim.mobile\u0027": "http://wso2.org/claims/mobile",
