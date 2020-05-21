@@ -1048,5 +1048,7 @@
   "tenant_manager.ldap.properties.OrganizationalSubContextObjectClass": "organizationalUnit",
   "tenant_manager.ldap.properties.OrganizationalSubContextAttribute": "ou",
   "tenant_manager.ldap.enabled": true,
-  "analytics.publish_password_grant_logins": false
+  "analytics.publish_password_grant_logins": false,
+
+  "continue_on_claim_handling_error.enable": true
 }
