@@ -1044,6 +1044,7 @@
   "bps_database.config.username": "wso2carbon",
   "bps_database.config.password": "wso2carbon",
   "bps_database.config.driver": "org.h2.Driver",
+  "embedded_ldap.enable": true,
   "tenant_manager.jdbc.enabled": true,
   "tenant_manager.jdbc.class": "org.wso2.carbon.user.core.tenant.JDBCTenantManager",
   "tenant_manager.jdbc.properties.MultiTenantRealmConfigBuilder": "org.wso2.carbon.user.core.config.multitenancy.SimpleRealmConfigBuilder",
@@ -1055,6 +1056,8 @@
   "tenant_manager.ldap.properties.OrganizationalSubContextObjectClass": "organizationalUnit",
   "tenant_manager.ldap.properties.OrganizationalSubContextAttribute": "ou",
   "tenant_manager.ldap.enabled": true,
+  "certificate_validation.ocsp_validator_enabled": true,
+  "certificate_validation.crl_validator_enabled": true,
   "analytics.publish_password_grant_logins": false,
 
   "continue_on_claim_handling_error.enable": true
