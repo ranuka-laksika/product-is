@@ -1061,5 +1061,7 @@
   "certificate_validation.crl_validator_enabled": true,
   "analytics.publish_password_grant_logins": false,
 
-  "continue_on_claim_handling_error.enable": true
+  "continue_on_claim_handling_error.enable": true,
+  "account_recovery.endpoint.auth.name":"dashboard",
+  "account_recovery.endpoint.auth.hash":"66cd9688a2ae068244ea01e70f0e230f5623b7fa4cdecb65070a09ec06452262"
 }
