@@ -85,6 +85,15 @@ export DATA_BUCKET_LOCATION=${INPUT_DIR}
 
 #=============== Execute Scenarios ===============================================
 
+# Re-install the bundles with API changes in support branch, to local maven repo.
+# This step is needed to make sure the test cases are using the latest compatible components such as service stubs.
+wget https://support-maven.wso2.org/nexus/content/repositories/releases/org/wso2/carbon/identity/inbound/auth/oauth2/org.wso2.carbon.identity.oauth.stub/6.4.2/org.wso2.carbon.identity.oauth.stub-6.4.2.jar
+mvn clean install:install-file \
+    -DgroupId=org.wso2.carbon.identity.inbound.auth.oauth2 \
+    -DartifactId=org.wso2.carbon.identity.oauth.stub \
+    -Dversion=6.4.2 \
+    -Dpackaging=jar \
+    -Dfile=org.wso2.carbon.identity.oauth.stub-6.4.2.jar
 mvn clean install -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn \
 -fae -B -f ./pom.xml
 
