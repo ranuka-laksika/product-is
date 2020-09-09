@@ -984,7 +984,8 @@
   "identity_mgt.events.schemes.TokenBindingExpiryEventHandler.properties.enable": false,
   "identity_mgt.events.schemes.TokenBindingExpiryEventHandler.module_index": "22",
   "identity_mgt.events.schemes.TokenBindingExpiryEventHandler.subscriptions": [
-    "SESSION_TERMINATE"
+    "SESSION_TERMINATE",
+    "SESSION_EXPIRE"
   ],
   "identity_mgt.events.schemes.\u0027default.notification.sender\u0027.properties.\u0027subscription.TRIGGER_SMS_NOTIFICATION.stream\u0027": "id_gov_sms_notify_stream:1.0.0",
   "identity_mgt.events.schemes.\u0027default.notification.sender\u0027.properties.\u0027subscription.TRIGGER_SMS_NOTIFICATION.claim.mobile\u0027": "http://wso2.org/claims/mobile",
