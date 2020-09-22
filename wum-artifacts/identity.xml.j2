@@ -716,7 +716,7 @@
                    the default JWT token validator mandate to have the jti claim in the token. If a custom token issuer
                    does not include this claim, introspection breaks once this feature is enabled. In such scenarios,
                    a compatible JWT token validator should be deployed in the system prior to enabling this feature.
-        Default value: true
+        Default value: false
         -->
         <EnableJWTTokenValidationDuringIntrospection>{{oauth.enable_jwt_token_validation_during_introspection}}</EnableJWTTokenValidationDuringIntrospection>
     </OAuth>
