@@ -303,7 +303,7 @@
   "oauth.grant_type.device_code.grant_handler": "org.wso2.carbon.identity.oauth2.device.grant.DeviceFlowGrant",
   "oauth.grant_type.device_code.grant_validator": "org.wso2.carbon.identity.oauth2.device.grant.DeviceFlowGrantValidator",
   "oauth.dcrm.application_role_permission_required_to_view": true,
-  "oauth.enable_jwt_token_validation_during_introspection": true,
+  "oauth.enable_jwt_token_validation_during_introspection": false,
   "oauth.extensions.callback_handlers": [
     {
       "class": "org.wso2.carbon.identity.oauth.callback.DefaultCallbackHandler"
