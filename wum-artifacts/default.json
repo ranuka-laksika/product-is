@@ -454,6 +454,8 @@
   "identity_mgt.user_self_registration.callback_url": "${carbon.protocol}://${carbon.host}:${carbon.management.port}/authenticationendpoint/login.do",
   "identity_mgt.user_claim_update.email.enable_verification": false,
   "identity_mgt.user_claim_update.email.verification_email_validity": "$ref{identity_mgt.default_mail_validity_period}",
+  "identity_mgt.user_claim_update.mobile_num.enable_verification": false,
+  "identity_mgt.user_claim_update.mobile_num.sms_otp_validity": "15",
   "identity_mgt_account_suspension.use_identity_claims": true,
   "identity_mgt.forced_challenge_questions.enable_forced_challenge_questions": false,
   "identity_mgt.challenge_questions.min_required_answers": "",
