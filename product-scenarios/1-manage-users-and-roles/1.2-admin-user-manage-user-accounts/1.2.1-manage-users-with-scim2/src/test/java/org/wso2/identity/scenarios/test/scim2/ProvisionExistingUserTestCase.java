@@ -82,7 +82,7 @@ public class ProvisionExistingUserTestCase extends ScenarioTestBase {
 
         Object responseObj = JSONValue.parse(EntityUtils.toString(errorResponse.getEntity()));
         assertTrue(
-                responseObj.toString().contains("User with the name: " + USERNAME + " already exists in the system"));
+                responseObj.toString().contains("Username: " + USERNAME + " already exists in the system."));
     }
 
     @AfterClass(alwaysRun = true)
