@@ -31,5 +31,5 @@ password = "$env{SHARED_DATABASE_PASSWORD}"
 file_name = "wso2carbon.jks"
 password = "wso2carbon"
 
-[extend_sessions]
+[session_extending_endpoint]
 enabled = true
