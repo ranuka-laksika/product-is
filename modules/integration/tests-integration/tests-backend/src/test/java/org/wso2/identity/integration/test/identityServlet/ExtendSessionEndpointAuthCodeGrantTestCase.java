@@ -16,23 +16,29 @@
  * under the License.
  */
 
-package org.wso2.identity.integration.test.oauth2;
+package org.wso2.identity.integration.test.identityServlet;
 
 import com.nimbusds.jwt.JWTClaimsSet;
 import com.nimbusds.jwt.SignedJWT;
 import com.nimbusds.oauth2.sdk.AuthorizationCode;
 import com.nimbusds.oauth2.sdk.AuthorizationCodeGrant;
+import com.nimbusds.oauth2.sdk.AuthorizationGrant;
+import com.nimbusds.oauth2.sdk.RefreshTokenGrant;
+import com.nimbusds.oauth2.sdk.Scope;
 import com.nimbusds.oauth2.sdk.TokenErrorResponse;
 import com.nimbusds.oauth2.sdk.TokenRequest;
 import com.nimbusds.oauth2.sdk.TokenResponse;
+import com.nimbusds.oauth2.sdk.auth.ClientAuthentication;
 import com.nimbusds.oauth2.sdk.auth.ClientSecretBasic;
 import com.nimbusds.oauth2.sdk.auth.Secret;
 import com.nimbusds.oauth2.sdk.http.HTTPResponse;
 import com.nimbusds.oauth2.sdk.id.ClientID;
+import com.nimbusds.oauth2.sdk.token.RefreshToken;
 import com.nimbusds.openid.connect.sdk.OIDCTokenResponse;
 import com.nimbusds.openid.connect.sdk.OIDCTokenResponseParser;
 import com.nimbusds.openid.connect.sdk.token.OIDCTokens;
 import org.apache.commons.codec.binary.Base64;
+import org.apache.commons.lang.StringUtils;
 import org.apache.http.Header;
 import org.apache.http.HttpEntity;
 import org.apache.http.HttpHeaders;
@@ -42,6 +48,7 @@ import org.apache.http.client.HttpClient;
 import org.apache.http.client.methods.HttpGet;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClientBuilder;
+import org.apache.http.message.BasicHeader;
 import org.apache.http.message.BasicNameValuePair;
 import org.apache.http.util.EntityUtils;
 import org.json.JSONArray;
@@ -54,12 +61,10 @@ import org.wso2.carbon.automation.engine.context.AutomationContext;
 import org.wso2.carbon.automation.engine.context.TestUserMode;
 import org.wso2.carbon.identity.application.common.model.xsd.ServiceProvider;
 import org.wso2.carbon.identity.oauth.stub.dto.OAuthConsumerAppDTO;
-import org.wso2.carbon.integration.common.utils.mgt.ServerConfigurationManager;
-import org.wso2.identity.integration.test.util.Utils;
+import org.wso2.identity.integration.test.oauth2.OAuth2ServiceAbstractIntegrationTest;
 import org.wso2.identity.integration.test.utils.DataExtractUtil;
 import org.wso2.identity.integration.test.utils.OAuth2Constant;
 
-import java.io.File;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -67,7 +72,14 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
 
-public class ExtendSessionEndpointTest extends OAuth2ServiceAbstractIntegrationTest {
+import static org.wso2.identity.integration.test.utils.OAuth2Constant.ACCESS_TOKEN_ENDPOINT;
+import static org.wso2.identity.integration.test.utils.OAuth2Constant.OAUTH2_SCOPE_OPENID;
+
+/**
+ * Test for Session Extender endpoint functionality with claims obtained via an Authorization Code Grant and Refresh
+ * Grant.
+ */
+public class ExtendSessionEndpointAuthCodeGrantTestCase extends OAuth2ServiceAbstractIntegrationTest {
 
     private static final String CALLBACK_URL = "https://localhost/callback";
     private static final String IDP_SESSION_KEY_CLAIM_NAME = "isk";
@@ -79,9 +91,9 @@ public class ExtendSessionEndpointTest extends OAuth2ServiceAbstractIntegrationT
     private CloseableHttpClient thirdPartyClient;
     private String sessionDataKey;
     private String sessionDataKeyConsent;
-    private ServerConfigurationManager serverConfigurationManager;
     private AuthorizationCode authorizationCode;
     private String idToken;
+    private RefreshToken refreshToken;
     private String idpSessionKey;
     private String authenticatingUserName;
     private String authenticatingCredential;
@@ -90,8 +102,6 @@ public class ExtendSessionEndpointTest extends OAuth2ServiceAbstractIntegrationT
     @BeforeClass(alwaysRun = true)
     public void testInit() throws Exception {
 
-        super.init(TestUserMode.SUPER_TENANT_USER);
-        changeISConfiguration();
         super.init(TestUserMode.SUPER_TENANT_USER);
         context = isServer;
         this.authenticatingUserName = context.getContextTenant().getContextUser().getUserName();
@@ -109,9 +119,6 @@ public class ExtendSessionEndpointTest extends OAuth2ServiceAbstractIntegrationT
         consumerSecret = null;
         firstPartyClient.close();
         thirdPartyClient.close();
-
-        log.info("Replacing deployment.toml with default configurations.");
-        serverConfigurationManager.restoreToLastConfiguration(false);
     }
 
     @Test(groups = "wso2.is", description = "Check Oauth2 application registration.")
@@ -134,10 +141,10 @@ public class ExtendSessionEndpointTest extends OAuth2ServiceAbstractIntegrationT
                 OAuth2Constant.OAUTH2_GRANT_TYPE_CODE));
         urlParameters.add(new BasicNameValuePair(OAuth2Constant.OAUTH2_CLIENT_ID, consumerKey));
         urlParameters.add(new BasicNameValuePair(OAuth2Constant.OAUTH2_REDIRECT_URI, CALLBACK_URL));
-        urlParameters.add(new BasicNameValuePair(OAuth2Constant.OAUTH2_SCOPE, OAuth2Constant.OAUTH2_SCOPE_OPENID));
+        urlParameters.add(new BasicNameValuePair(OAuth2Constant.OAUTH2_SCOPE, OAUTH2_SCOPE_OPENID));
 
         HttpResponse response = sendPostRequestWithParameters(firstPartyClient, urlParameters,
-                OAuth2Constant.AUTHORIZE_ENDPOINT_URL);
+                        OAuth2Constant.AUTHORIZE_ENDPOINT_URL);
         Assert.assertNotNull(response, "Authorization request failed. Authorized response is null");
 
         String locationValue = getLocationHeaderValue(response);
@@ -182,49 +189,22 @@ public class ExtendSessionEndpointTest extends OAuth2ServiceAbstractIntegrationT
 
     @Test(groups = "wso2.is", description = "Send get access token request.",
             dependsOnMethods = "testAuthCodeGrantSendApprovalPost")
-    public void testAuthCodeGrantSendGetTokensPost() throws Exception {
-
-        ClientID clientID = new ClientID(consumerKey);
-        Secret clientSecret = new Secret(consumerSecret);
-        ClientSecretBasic clientSecretBasic = new ClientSecretBasic(clientID, clientSecret);
+    public void testAuthCodeGrantIdTokenClaimAvailability() throws Exception {
 
         URI callbackURI = new URI(CALLBACK_URL);
         AuthorizationCodeGrant authorizationCodeGrant = new AuthorizationCodeGrant(authorizationCode, callbackURI);
-
-        TokenRequest tokenReq = new TokenRequest(new URI(OAuth2Constant.ACCESS_TOKEN_ENDPOINT), clientSecretBasic,
-                authorizationCodeGrant);
-
-        HTTPResponse tokenHTTPResp = tokenReq.toHTTPRequest().send();
-        Assert.assertNotNull(tokenHTTPResp, "Access token http response is null.");
-
-        TokenResponse tokenResponse = OIDCTokenResponseParser.parse(tokenHTTPResp);
-        Assert.assertNotNull(tokenResponse, "Access token response is null.");
-
-        Assert.assertFalse(tokenResponse instanceof TokenErrorResponse,
-                "Access token response contains errors.");
-
-        OIDCTokenResponse oidcTokenResponse = (OIDCTokenResponse) tokenResponse;
-        OIDCTokens oidcTokens = oidcTokenResponse.getOIDCTokens();
-        Assert.assertNotNull(oidcTokens, "OIDC Tokens object is null.");
+        OIDCTokens oidcTokens = makeTokenRequest(authorizationCodeGrant, ACCESS_TOKEN_ENDPOINT,null);
 
         idToken = oidcTokens.getIDTokenString();
+        refreshToken = oidcTokens.getRefreshToken();
         Assert.assertNotNull(idToken, "ID token is null");
-    }
+        Assert.assertNotNull(refreshToken, "Refresh token is null");
 
-    @Test(groups = "wso2.is",
-            description = "Checks whether the IDP session key is available as a claim in the ID token",
-            dependsOnMethods = "testAuthCodeGrantSendGetTokensPost")
-    public void testIdTokenClaimAvailability() throws Exception {
-
-        JWTClaimsSet claims = SignedJWT.parse(idToken).getJWTClaimsSet();
-        Assert.assertNotNull(claims, "ID token claim set is null");
-
-        idpSessionKey = (String) claims.getClaim(IDP_SESSION_KEY_CLAIM_NAME);
-        Assert.assertNotNull(idpSessionKey, "IDP session key not available in ID token.");
+        testIdTokenClaimAvailability();
     }
 
     @Test(groups = "wso2.is", description = "Sends a request for session extension with a valid cookie.",
-            dependsOnMethods = "testIdTokenClaimAvailability")
+            dependsOnMethods = "testAuthCodeGrantIdTokenClaimAvailability")
     public void testSessionExtensionWithValidCookie() throws Exception {
 
         Long lastAccessedTimeBeforeExtension = getLastAccessedTimeOfSession();
@@ -275,8 +255,22 @@ public class ExtendSessionEndpointTest extends OAuth2ServiceAbstractIntegrationT
                 "Session has not been extended.");
     }
 
-    @Test(groups = "wso2.is", description = "Sends a valid request for session extension.",
+    @Test(groups = "wso2.is", description = "Checks whether the IDP session key is available as a claim in the" +
+            " ID token obtained from a Refresh Grant",
             dependsOnMethods = "testSessionExtensionWithValidParameters")
+    public void testRefreshGrantIdTokenClaimAvailability() throws Exception {
+
+        RefreshTokenGrant refreshGrant = new RefreshTokenGrant(refreshToken);
+        OIDCTokens oidcTokens = makeTokenRequest(refreshGrant, ACCESS_TOKEN_ENDPOINT, OAUTH2_SCOPE_OPENID);
+
+        idToken = oidcTokens.getIDTokenString();
+        Assert.assertNotNull(idToken, "ID token is null");
+
+        testIdTokenClaimAvailability();
+    }
+
+    @Test(groups = "wso2.is", description = "Sends a valid request for session extension.",
+            dependsOnMethods = "testRefreshGrantIdTokenClaimAvailability")
     public void testSessionExtensionWithInValidParameters() throws Exception {
 
         // Using the fresh third party client without any cookies as the firstPartyClient holds a valid cookie,
@@ -287,6 +281,54 @@ public class ExtendSessionEndpointTest extends OAuth2ServiceAbstractIntegrationT
         String invalidKeyValueUrl =  String.format(SESSION_EXTENDER_ENDPOINT_GET_URL, "idpSessionKey", "12345");
         testSessionExtensionResponse(thirdPartyClient, invalidKeyValueUrl, HttpServletResponse.SC_BAD_REQUEST,
                 "ISE-60004");
+    }
+
+    /**
+     * Checks whether the isk claim is available in the ID token.
+     *
+     * @throws Exception Exception.
+     */
+    private void testIdTokenClaimAvailability() throws Exception {
+
+        JWTClaimsSet claims = SignedJWT.parse(idToken).getJWTClaimsSet();
+        Assert.assertNotNull(claims, "ID token claim set is null");
+
+        idpSessionKey = (String) claims.getClaim(IDP_SESSION_KEY_CLAIM_NAME);
+        Assert.assertNotNull(idpSessionKey, "IDP session key not available in ID token.");
+    }
+
+    /**
+     * To make a token request with specified grant.
+     *
+     * @param authorizationGrant    Relevant authorization grant.
+     * @return                      OIDC tokens coming from request.
+     * @throws Exception            Exception.
+     */
+    private OIDCTokens makeTokenRequest(AuthorizationGrant authorizationGrant, String uriString, String scopeString)
+            throws Exception {
+
+        ClientID clientID = new ClientID(consumerKey);
+        Secret clientSecret = new Secret(consumerSecret);
+        ClientAuthentication clientAuth = new ClientSecretBasic(clientID, clientSecret);
+        URI uri = new URI(uriString);
+        Scope scope = null;
+        if (StringUtils.isNotBlank(scopeString)) {
+            scope = new Scope(scopeString);
+        }
+        TokenRequest request = new TokenRequest(uri, clientAuth, authorizationGrant, scope);
+
+        HTTPResponse tokenHTTPResp = request.toHTTPRequest().send();
+        Assert.assertNotNull(tokenHTTPResp, "Token http response is null.");
+
+        TokenResponse tokenResponse = OIDCTokenResponseParser.parse(tokenHTTPResp);
+        Assert.assertNotNull(tokenResponse, "Token response of access token response is null.");
+
+        Assert.assertFalse(tokenResponse instanceof TokenErrorResponse, "JWT access token response contains errors.");
+
+        OIDCTokenResponse oidcTokenResponse = (OIDCTokenResponse) tokenResponse;
+        OIDCTokens oidcTokens = oidcTokenResponse.getOIDCTokens();
+        Assert.assertNotNull(oidcTokens, "OIDC Tokens object is null.");
+        return oidcTokens;
     }
 
     /**
@@ -359,21 +401,20 @@ public class ExtendSessionEndpointTest extends OAuth2ServiceAbstractIntegrationT
         return DataExtractUtil.getParamFromURIString(locationValue, OAuth2Constant.SESSION_DATA_KEY_CONSENT);
     }
 
-    private void changeISConfiguration() throws Exception {
-
-        log.info("Replacing deployment.toml to enable session extender endpoint.");
-        String carbonHome = Utils.getResidentCarbonHome();
-        File defaultTomlFile = getDeploymentTomlFile(carbonHome);
-        File configuredTomlFile = new File(getISResourceLocation() + File.separator + "oauth" +
-                File.separator + "session_extender_enabled.toml");
-        serverConfigurationManager = new ServerConfigurationManager(isServer);
-        serverConfigurationManager.applyConfigurationWithoutRestart(configuredTomlFile, defaultTomlFile, true);
-        serverConfigurationManager.restartGracefully();
-    }
-
+    /**
+     * Retrieves the last accessed time of the existing session.
+     *
+     * @return              Last accessed time of the session.
+     * @throws Exception    Exception.
+     */
     private Long getLastAccessedTimeOfSession() throws Exception {
 
-        HttpResponse response = sendGetRequestToRestApi(firstPartyClient, SESSIONS_ENDPOINT_URI);
+        String encodedCredentials =
+                Base64.encodeBase64String((authenticatingUserName + ":" + authenticatingCredential).getBytes());
+        BasicHeader authorizationHeader = new BasicHeader(HttpHeaders.AUTHORIZATION, "Basic " + encodedCredentials);
+        List<Header> headers = new ArrayList<>();
+        headers.add(authorizationHeader);
+        HttpResponse response = sendGetRequestWithCustomHeaders(firstPartyClient, SESSIONS_ENDPOINT_URI, headers);
         Assert.assertNotNull(response.getEntity(), "Session extension validation request failed. Response is invalid.");
 
         HttpEntity entity = response.getEntity();
@@ -390,14 +431,27 @@ public class ExtendSessionEndpointTest extends OAuth2ServiceAbstractIntegrationT
         return Long.parseLong(lastAccessTime);
     }
 
-    private HttpResponse sendGetRequestToRestApi(HttpClient client, String locationURL)
-            throws IOException {
+    /**
+     * Returns the response of a GET request to a REST API.
+     *
+     * @param client        Http client.
+     * @param locationURL   URL of the request.
+     * @param headerList    List of headers.
+     * @return              Http response.
+     * @throws Exception    Exception.
+     */
+    private HttpResponse sendGetRequestWithCustomHeaders(HttpClient client,
+                                                         String locationURL,
+                                                         List<Header> headerList)
+            throws Exception {
 
-        String encodedCredentials =
-                Base64.encodeBase64String((authenticatingUserName + ":" + authenticatingCredential).getBytes());
         HttpGet getRequest = new HttpGet(locationURL);
+        Header[] headers = new Header[headerList.size()];
+        for (int i = 0; i < headerList.size(); i++) {
+            headers[i] = headerList.get(i);
+        }
+        getRequest.setHeaders(headers);
         getRequest.setHeader(HttpHeaders.USER_AGENT, OAuth2Constant.USER_AGENT);
-        getRequest.setHeader(HttpHeaders.AUTHORIZATION, "Basic " + encodedCredentials);
         HttpResponse response = client.execute(getRequest);
 
         return response;
