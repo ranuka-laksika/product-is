@@ -2046,6 +2046,9 @@
         <Resource context="/mepinauthenticationendpoint(.*)" secured="false" http-method="all"/>
         <Resource context="/identity/cas(.*)" secured="false" http-method="all"/>
         <Resource context="/identity/saml/slo(.*)" secured="false" http-method="all"/>
+        {% if session_extending_endpoint.enabled is sameas true %}
+            <Resource context="(.*)/identity/extend-session(.*)" secured="false" http-method="all"/>
+        {% endif %}
         <Resource context="/mobileconnectauthenticationendpoint(.*)" secured="false" http-method="all"/>
         <Resource context="/inweboauthenticationendpoint(.*)" secured="false" http-method="all"/>
         <Resource context="/token2authenticationendpoint(.*)" secured="false" http-method="all"/>
@@ -2243,7 +2246,7 @@
     </PasswordUpdate>
 
     <!-- Configuration for enabling the Session Extender endpoint. -->
-    (% if session_extending_endpoint is defined %}
+    {% if session_extending_endpoint is defined %}
     <SessionExtendingEndpoint>
         <Enabled>{{session_extending_endpoint.enabled}}</Enabled>
     </SessionExtendingEndpoint>
