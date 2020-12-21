@@ -2241,4 +2241,11 @@
     <PasswordUpdate>
         <PreserveLoggedInSession>{{password_update.preserve_logged_in_session}}</PreserveLoggedInSession>
     </PasswordUpdate>
+
+    <!-- Configuration for enabling the Session Extender endpoint. -->
+    (% if session_extending_endpoint is defined %}
+    <SessionExtendingEndpoint>
+        <Enabled>{{session_extending_endpoint.enabled}}</Enabled>
+    </SessionExtendingEndpoint>
+    {% endif %}
 </Server>
