@@ -63,7 +63,6 @@ import org.wso2.carbon.identity.application.common.model.xsd.ServiceProvider;
 import org.wso2.carbon.identity.oauth.stub.dto.OAuthConsumerAppDTO;
 import org.wso2.identity.integration.test.oauth2.OAuth2ServiceAbstractIntegrationTest;
 import org.wso2.identity.integration.test.utils.DataExtractUtil;
-import org.wso2.identity.integration.test.utils.OAuth2Constant;
 
 import java.io.IOException;
 import java.net.URI;
@@ -73,7 +72,18 @@ import java.util.List;
 import javax.servlet.http.HttpServletResponse;
 
 import static org.wso2.identity.integration.test.utils.OAuth2Constant.ACCESS_TOKEN_ENDPOINT;
+import static org.wso2.identity.integration.test.utils.OAuth2Constant.AUTHORIZE_ENDPOINT_URL;
+import static org.wso2.identity.integration.test.utils.OAuth2Constant.OAUTH2_CLIENT_ID;
+import static org.wso2.identity.integration.test.utils.OAuth2Constant.OAUTH2_GRANT_TYPE_CODE;
+import static org.wso2.identity.integration.test.utils.OAuth2Constant.OAUTH2_REDIRECT_URI;
+import static org.wso2.identity.integration.test.utils.OAuth2Constant.OAUTH2_RESPONSE_TYPE;
+import static org.wso2.identity.integration.test.utils.OAuth2Constant.OAUTH2_SCOPE;
 import static org.wso2.identity.integration.test.utils.OAuth2Constant.OAUTH2_SCOPE_OPENID;
+import static org.wso2.identity.integration.test.utils.OAuth2Constant.SESSION_DATA_KEY;
+import static org.wso2.identity.integration.test.utils.OAuth2Constant.HTTP_RESPONSE_HEADER_LOCATION;
+import static org.wso2.identity.integration.test.utils.OAuth2Constant.AUTHORIZATION_CODE_NAME;
+import static org.wso2.identity.integration.test.utils.OAuth2Constant.SESSION_DATA_KEY_CONSENT;
+import static org.wso2.identity.integration.test.utils.OAuth2Constant.USER_AGENT;
 
 /**
  * Test for Session Extender endpoint functionality with claims obtained via an Authorization Code Grant and Refresh
@@ -112,6 +122,7 @@ public class ExtendSessionEndpointAuthCodeGrantTestCase extends OAuth2ServiceAbs
 
     @AfterClass(alwaysRun = true)
     public void atEnd() throws Exception {
+
         deleteApplication();
         removeOAuthApplicationData();
 
@@ -137,22 +148,20 @@ public class ExtendSessionEndpointAuthCodeGrantTestCase extends OAuth2ServiceAbs
 
         // Send a direct auth code request to IS instance.
         List<NameValuePair> urlParameters = new ArrayList<>();
-        urlParameters.add(new BasicNameValuePair(OAuth2Constant.OAUTH2_RESPONSE_TYPE,
-                OAuth2Constant.OAUTH2_GRANT_TYPE_CODE));
-        urlParameters.add(new BasicNameValuePair(OAuth2Constant.OAUTH2_CLIENT_ID, consumerKey));
-        urlParameters.add(new BasicNameValuePair(OAuth2Constant.OAUTH2_REDIRECT_URI, CALLBACK_URL));
-        urlParameters.add(new BasicNameValuePair(OAuth2Constant.OAUTH2_SCOPE, OAUTH2_SCOPE_OPENID));
+        urlParameters.add(new BasicNameValuePair(OAUTH2_RESPONSE_TYPE, OAUTH2_GRANT_TYPE_CODE));
+        urlParameters.add(new BasicNameValuePair(OAUTH2_CLIENT_ID, consumerKey));
+        urlParameters.add(new BasicNameValuePair(OAUTH2_REDIRECT_URI, CALLBACK_URL));
+        urlParameters.add(new BasicNameValuePair(OAUTH2_SCOPE, OAUTH2_SCOPE_OPENID));
 
-        HttpResponse response = sendPostRequestWithParameters(firstPartyClient, urlParameters,
-                        OAuth2Constant.AUTHORIZE_ENDPOINT_URL);
+        HttpResponse response = sendPostRequestWithParameters(firstPartyClient, urlParameters, AUTHORIZE_ENDPOINT_URL);
         Assert.assertNotNull(response, "Authorization request failed. Authorized response is null");
 
         String locationValue = getLocationHeaderValue(response);
-        Assert.assertTrue(locationValue.contains(OAuth2Constant.SESSION_DATA_KEY),
+        Assert.assertTrue(locationValue.contains(SESSION_DATA_KEY),
                 "sessionDataKey not found in response.");
 
         // Extract sessionDataKey from the location value.
-        sessionDataKey = DataExtractUtil.getParamFromURIString(locationValue, OAuth2Constant.SESSION_DATA_KEY);
+        sessionDataKey = DataExtractUtil.getParamFromURIString(locationValue, SESSION_DATA_KEY);
         Assert.assertNotNull(sessionDataKey, "Session data key is null.");
         EntityUtils.consume(response.getEntity());
     }
@@ -173,16 +182,16 @@ public class ExtendSessionEndpointAuthCodeGrantTestCase extends OAuth2ServiceAbs
         Assert.assertNotNull(response, "Approval request failed. response is invalid.");
 
         Header locationHeader =
-                response.getFirstHeader(OAuth2Constant.HTTP_RESPONSE_HEADER_LOCATION);
+                response.getFirstHeader(HTTP_RESPONSE_HEADER_LOCATION);
         Assert.assertNotNull(locationHeader, "Approval request failed. Location header is null.");
 
         String locationValue = getLocationHeaderValue(response);
-        Assert.assertTrue(locationValue.contains(OAuth2Constant.AUTHORIZATION_CODE_NAME),
+        Assert.assertTrue(locationValue.contains(AUTHORIZATION_CODE_NAME),
                 "Authorization code not found in the response.");
 
         // Extract authorization code from the location value.
         authorizationCode = new AuthorizationCode(DataExtractUtil.getParamFromURIString(locationValue,
-                OAuth2Constant.AUTHORIZATION_CODE_NAME));
+                AUTHORIZATION_CODE_NAME));
         Assert.assertNotNull(authorizationCode, "Authorization code is null.");
         EntityUtils.consume(response.getEntity());
     }
@@ -364,7 +373,7 @@ public class ExtendSessionEndpointAuthCodeGrantTestCase extends OAuth2ServiceAbs
      */
     private String getLocationHeaderValue(HttpResponse response) {
 
-        Header location = response.getFirstHeader(OAuth2Constant.HTTP_RESPONSE_HEADER_LOCATION);
+        Header location = response.getFirstHeader(HTTP_RESPONSE_HEADER_LOCATION);
         Assert.assertNotNull(location);
         return location.getValue();
     }
@@ -384,7 +393,7 @@ public class ExtendSessionEndpointAuthCodeGrantTestCase extends OAuth2ServiceAbs
         HttpResponse response = sendLoginPost(client, sessionDataKey);
         Assert.assertNotNull(response, "Login request failed. response is null.");
 
-        Header locationHeader = response.getFirstHeader(OAuth2Constant.HTTP_RESPONSE_HEADER_LOCATION);
+        Header locationHeader = response.getFirstHeader(HTTP_RESPONSE_HEADER_LOCATION);
         Assert.assertNotNull(locationHeader, "Login response header is null");
         EntityUtils.consume(response.getEntity());
 
@@ -392,13 +401,13 @@ public class ExtendSessionEndpointAuthCodeGrantTestCase extends OAuth2ServiceAbs
         response = sendGetRequest(client, locationHeader.getValue());
 
         String locationValue = getLocationHeaderValue(response);
-        Assert.assertTrue(locationValue.contains(OAuth2Constant.SESSION_DATA_KEY_CONSENT),
+        Assert.assertTrue(locationValue.contains(SESSION_DATA_KEY_CONSENT),
                 "sessionDataKeyConsent not found in response.");
 
         EntityUtils.consume(response.getEntity());
 
         // Extract sessionDataKeyConsent from the location value.
-        return DataExtractUtil.getParamFromURIString(locationValue, OAuth2Constant.SESSION_DATA_KEY_CONSENT);
+        return DataExtractUtil.getParamFromURIString(locationValue, SESSION_DATA_KEY_CONSENT);
     }
 
     /**
@@ -451,7 +460,7 @@ public class ExtendSessionEndpointAuthCodeGrantTestCase extends OAuth2ServiceAbs
             headers[i] = headerList.get(i);
         }
         getRequest.setHeaders(headers);
-        getRequest.setHeader(HttpHeaders.USER_AGENT, OAuth2Constant.USER_AGENT);
+        getRequest.setHeader(HttpHeaders.USER_AGENT, USER_AGENT);
         HttpResponse response = client.execute(getRequest);
 
         return response;
