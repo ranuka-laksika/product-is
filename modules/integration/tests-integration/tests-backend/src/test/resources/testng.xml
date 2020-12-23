@@ -282,10 +282,10 @@
             <class name="org.wso2.identity.integration.test.saml.SAMLQueryProfileTestCase"/>
         </classes>
     </test>
-    <test name="is-tests-identity-servlet" preserve-order="true" parallel="false" group-by-instances="true">
-        <classes>
-            <class name="org.wso2.identity.integration.test.identityServlet.ExtendSessionEndpointTestBase"/>
-            <class name="org.wso2.identity.integration.test.identityServlet.ExtendSessionEndpointAuthCodeGrantTestCase"/>
-        </classes>
-    </test>
+<!--    <test name="is-tests-identity-servlet" preserve-order="true" parallel="false" group-by-instances="true">-->
+<!--        <classes>-->
+<!--            <class name="org.wso2.identity.integration.test.identityServlet.ExtendSessionEndpointTestBase"/>-->
+<!--            <class name="org.wso2.identity.integration.test.identityServlet.ExtendSessionEndpointAuthCodeGrantTestCase"/>-->
+<!--        </classes>-->
+<!--    </test>-->
 </suite>
