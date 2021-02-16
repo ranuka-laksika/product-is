@@ -196,7 +196,7 @@
   "versioning_configuration.enable_version_resources_on_change": false,
   "sts.callback_handler": "org.wso2.carbon.identity.provider.AttributeCallbackHandler",
   "authentication.consent.prompt": true,
-  "authentication.consent.subject.mandatory": false,
+  "authentication.consent.subject.prompt": false,
   "authentication.map_federated_users_to_local": false,
   "identity.data_source": "jdbc/WSO2IdentityDB",
   "identity_data_source.skip_db_schema_creation": false,
