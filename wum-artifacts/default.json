@@ -16,6 +16,7 @@
     "identity_security_questions_menu",
     "metrics_menu"
   ],
+  "application_mgt.enable_role_validation":true,
   "http_access_log.pattern": "%h %l %u %t %r %s %b %{Referer}i %{User-Agent}i %T",
   "log_correlation.header_config": "{\u0027activityid\u0027:\u0027Correlation-ID\u0027}",
   "monitoring.jmx.rmi_server_start": false,

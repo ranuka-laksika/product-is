@@ -1063,6 +1063,17 @@
         </ResolveNotificationChannels>
     </Notification>
 
+    <!--Application management service configurations-->
+    <ApplicationMgt>
+         <!--
+        Disabling this configuration will ignore validating the application role for the user who initiates the
+        application operations. Disabling this configuration will not create application role for newly created SPs and
+        the application role will not be assigned to the app owner.
+        The default value of the configuration is true.
+        -->
+        <EnableRoleValidation>{{application_mgt.enable_role_validation}}</EnableRoleValidation>
+    </ApplicationMgt>
+
     <EmailVerification>
         <Enable>{{identity_mgt.user_onboarding.enable_email_verification}}</Enable>
 	    <ExpiryTime>{{identity_mgt.user_onboarding.verification_email_validity}}</ExpiryTime>
