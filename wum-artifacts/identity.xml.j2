@@ -1343,7 +1343,6 @@
                orderId="{{event.default_listener.client_certificate_authentication_handler.priority}}"
                enable="{{event.default_listener.client_certificate_authentication_handler.enable}}"/>
             {% endif %}
-        </EventListener>
         <!-- Custom Audit Loggers-->
         {% for listener in event_listener %}
         <EventListener id="{{listener.id}}"
