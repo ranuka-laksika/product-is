@@ -47,24 +47,24 @@
             Added sslEnabledProtocols="TLSv1,TLSv1.1,TLSv1.2" for poodle vulnerability fix
        -->
        {% if transport.https.enabled is defined and transport.https.enabled is sameas true %}
-              <Connector protocol="org.apache.coyote.http11.Http11NioProtocol"
-              {% for property_name,property_value in transport.https.properties.items() %}
-                         {{property_name}}="{{property_value}}"
-                         {% endfor %}
-              >
-                  <SSLHostConfig
-                          {% for property_name,property_value in transport.https.sslHostConfig.properties.items() %}
-                                             {{property_name}}="{{property_value}}"
-                                             {% endfor %}
-                                             >
+       <Connector protocol="org.apache.coyote.http11.Http11NioProtocol"
+       {% for property_name,property_value in transport.https.properties.items() %}
+                  {{property_name}}="{{property_value}}"
+                  {% endfor %}
+       >
+           <SSLHostConfig
+                   {% for property_name,property_value in transport.https.sslHostConfig.properties.items() %}
+                                      {{property_name}}="{{property_value}}"
+                                      {% endfor %}
+                                       >
                       <Certificate
                       {% for property_name,property_value in transport.https.sslHostConfig.certificate.properties.items() %}
                                                              {{property_name}}="{{property_value}}"
                                                              {% endfor %}
-                                   />
-                  </SSLHostConfig>
-              </Connector>
-            {% else %}
+                      />
+           </SSLHostConfig>
+       </Connector>
+      {% else %}
        <Connector protocol="org.apache.coyote.http11.Http11NioProtocol"
        {% for property_name,property_value in transport.https.properties.items() %}
                   {{property_name}}="{{property_value}}"
