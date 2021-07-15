@@ -622,10 +622,10 @@
             {% else %}
             <UserInfoEndpointResponseBuilder>org.wso2.carbon.identity.oauth.endpoint.user.impl.UserInfoJSONResponseBuilder</UserInfoEndpointResponseBuilder>
             {% endif %}
-	      {% if oauth.oidc.user_info.enable_multi_value_support_for_roles is defined %}
-            <EnableMultiValueSupportForRoles>{{oauth.oidc.user_info.enable_multi_value_support_for_roles}}</EnableMultiValueSupportForRoles>
+	      {% if oauth.oidc.user_info.enable_multi_value_support is defined %}
+            <EnableMultiValueSupport>{{oauth.oidc.user_info.enable_multi_value_support}}</EnableMultiValueSupport>
             {% else %}
-            <EnableMultiValueSupportForRoles>false</EnableMultiValueSupportForRoles>
+            <EnableMultiValueSupport>false</EnableMultiValueSupport>
             {% endif %}
             {% if oauth.prompt_consent is sameas true %}
             <SkipUserConsent>false</SkipUserConsent>
