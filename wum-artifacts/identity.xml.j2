@@ -622,7 +622,7 @@
             {% else %}
             <UserInfoEndpointResponseBuilder>org.wso2.carbon.identity.oauth.endpoint.user.impl.UserInfoJSONResponseBuilder</UserInfoEndpointResponseBuilder>
             {% endif %}
-	      {% if oauth.oidc.user_info.enable_multi_value_support is defined %}
+            {% if oauth.oidc.user_info.enable_multi_value_support is defined %}
             <EnableMultiValueSupport>{{oauth.oidc.user_info.enable_multi_value_support}}</EnableMultiValueSupport>
             {% else %}
             <EnableMultiValueSupport>false</EnableMultiValueSupport>
