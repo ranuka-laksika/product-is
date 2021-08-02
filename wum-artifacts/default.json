@@ -473,6 +473,7 @@
   "identity_mgt.forced_challenge_questions.enable_forced_challenge_questions": false,
   "identity_mgt.challenge_questions.min_required_answers": "",
   "sp_role_management.return_only_mapped_local_roles": false,
+  "idp_role_management.return_manually_added_local_roles": false,
   "outbound_provisioning_management.reset_provisioning_entities_on_config_update": true,
   "authentication_policy.check_account_exist": true,
   "authentication.jit_provisioning.username_provisioning_url": "/accountrecoveryendpoint/register.do",
