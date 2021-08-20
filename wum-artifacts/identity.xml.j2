@@ -691,6 +691,11 @@
             -->
             <RequestObjectValidator>{{oauth.oidc.extensions.request_object_validator}}</RequestObjectValidator>
             <RedirectToPostLogoutUriOnConsentDenial>{{oauth.oidc.redirect_to_post_logout_uri_on_consent_denial}}</RedirectToPostLogoutUriOnConsentDenial>
+            {% if oauth.oidc.request_object_enabled is defined %}
+            <RequestObjectEnabled>{{oauth.oidc.request_object_enabled}}</RequestObjectEnabled>
+            {% else %}
+            <RequestObjectEnabled>true</RequestObjectEnabled>
+            {% endif %}
         </OpenIDConnect>
 
         <!-- Configs related to OAuth2 token persistence -->
