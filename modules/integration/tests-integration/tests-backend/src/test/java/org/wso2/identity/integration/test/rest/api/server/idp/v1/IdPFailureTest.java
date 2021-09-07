@@ -127,4 +127,13 @@ public class IdPFailureTest extends IdPTestBase {
                 "random-connector-id");
         validateErrorResponse(response, HttpStatus.SC_NOT_FOUND, "IDP-60023", "random-connector-id");
     }
+
+    @Test(dependsOnMethods = {"addIdPConflict"})
+    public void testPatchIdPNonExistentProperties() throws IOException {
+
+        // Test patch REMOVE operation for non-existent JWKS URI property.
+        String body = readResource("patch-remove-jwks-uri.json");
+        Response response = getResponseOfPatch(IDP_API_BASE_PATH + PATH_SEPARATOR + idPId, body);
+        validateErrorResponse(response, HttpStatus.SC_BAD_REQUEST, "IDP-65005", "JWKS URI");
+    }
 }
