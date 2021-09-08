@@ -101,7 +101,6 @@ public class UserSessionMeSuccessTest extends UserSessionTest {
                 .statusCode(HttpStatus.SC_OK)
                 .log().ifValidationFails()
                 .body("size()", is(2))
-                .body("userId", notNullValue())
                 .body("sessions", notNullValue())
                 .body("sessions.applications", notNullValue())
                 .body("sessions.applications.subject", notNullValue())
