@@ -1032,6 +1032,10 @@
     "PRE_SET_USER_CLAIMS",
     "POST_SET_USER_CLAIMS"
   ],
+  "identity_mgt.events.schemes.WorkflowPendingUserAuthentication.module_index": "25",
+  "identity_mgt.events.schemes.WorkflowPendingUserAuthentication.subscriptions": [
+    "PRE_AUTHENTICATION"
+  ],
   "identity_mgt.events.schemes.\u0027default.notification.sender\u0027.properties.\u0027subscription.TRIGGER_SMS_NOTIFICATION.stream\u0027": "id_gov_sms_notify_stream:1.0.0",
   "identity_mgt.events.schemes.\u0027default.notification.sender\u0027.properties.\u0027subscription.TRIGGER_SMS_NOTIFICATION.claim.mobile\u0027": "http://wso2.org/claims/mobile",
   "identity_mgt.events.schemes.OIDCLogoutEventHandler.properties.enable": true,
