@@ -20,6 +20,12 @@ package org.wso2.identity.integration.test.scim;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
+import org.apache.http.client.methods.CloseableHttpResponse;
+import org.apache.http.client.methods.HttpPatch;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.impl.client.CloseableHttpClient;
+import org.apache.http.impl.client.HttpClients;
+import org.apache.http.util.EntityUtils;
 import org.apache.wink.client.ClientConfig;
 import org.apache.wink.client.Resource;
 import org.apache.wink.client.RestClient;
@@ -241,18 +247,18 @@ public class SCIMServiceProviderGroupTestCase {
         decodedGroup.setUserMember(scimUserId2, USERNAME2);
         String updatedGroupString = scimClient.encodeSCIMObject(decodedGroup, SCIMConstants.JSON);
 
-        Resource updateGroupResource = restClient.resource(scim_url + "Groups/" + scimGroupId);
-        String responseUpdated = updateGroupResource.header(SCIMConstants.AUTHORIZATION_HEADER,
-                                                            encodedBasicAuthInfo.getAuthorizationHeader()).
-                                                            contentType(SCIMConstants.APPLICATION_JSON)
-                                                    .header("X-HTTP-Method-Override", "PATCH")
-                                                    .accept(SCIMConstants.APPLICATION_JSON)
-                                                    .post(String.class, updatedGroupString);
+        CloseableHttpClient client = HttpClients.createDefault();
+        String resourcePath = scim_url + "Groups/" + scimGroupId;
+        HttpPatch patchRequest = new HttpPatch(resourcePath);
+        patchRequest.addHeader(SCIMConstants.AUTHORIZATION_HEADER, encodedBasicAuthInfo.getAuthorizationHeader());
+        StringEntity patchEntity = new StringEntity(updatedGroupString);
+        patchRequest.setEntity(patchEntity);
+        CloseableHttpResponse httpsResponse = client.execute(patchRequest);
 
+        String responseUpdated = EntityUtils.toString(httpsResponse.getEntity());
         log.info("Updated group: " + responseUpdated);
 
-        Assert.assertTrue(userMgtClient.userNameExists("testeng2", USERNAME)
-                          && userMgtClient.userNameExists("testeng2", USERNAME2));
+        Assert.assertTrue(responseUpdated.contains(USERNAME) && responseUpdated.contains(USERNAME2));
     }
 
     @Test(alwaysRun = true, description = "Add SCIM user", dependsOnMethods = { "patchGroup" })
