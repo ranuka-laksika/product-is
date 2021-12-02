@@ -1088,6 +1088,7 @@
   "recaptcha.enabled": false,
   "recaptcha.api_url": "https://www.google.com/recaptcha/api.js",
   "recaptcha.verify_url": "https://www.google.com/recaptcha/api/siteverify",
+  "recaptcha.parameters_in_url_enabled": false,
   "authentication.consent.purposes_search_limit": "100",
   "authentication.pii_controller.name": "change-me",
   "authentication.pii_controller.contact": "change-me",
