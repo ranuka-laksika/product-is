@@ -149,6 +149,10 @@
     </OpenID>
 
     <OAuth>
+        <!-- Allow additional parameters in OAuth2 error url -->
+        {% if oauth.additional_params_from_error_url is defined %}
+        <AllowAdditionalParamsFromErrorUrl>{{oauth.additional_params_from_error_url}}</AllowAdditionalParamsFromErrorUrl>
+        {% endif %}
         <!-- Token cleanup feature config to clean IDN_OAUTH2_ACCESS_TOKEN table-->
         <TokenCleanup>
             <!--If true old access token cleaning feature is enabled -->
@@ -582,6 +586,11 @@
             <IDTokenBuilder>{{oauth.oidc.extensions.id_token_builder}}</IDTokenBuilder>
             <SignatureAlgorithm>{{oauth.oidc.id_token.signature_algorithm}}</SignatureAlgorithm>
 
+            {% if oauth.oidc.id_token.redirect_error_page is defined %}
+            <!-- Send the response to OAuth2 error page -->
+            <RedirectToOAuth2ErrorPage>{{oauth.oidc.id_token.redirect_error_page}}</RedirectToOAuth2ErrorPage>
+            {% endif %}
+
             <!-- Default asymmetric encryption algorithm that used to encrypt CEK. -->
             <IDTokenEncryptionAlgorithm>{{oauth.oidc.id_token.supported_encryption_algorithms[0]}}</IDTokenEncryptionAlgorithm>
             <!-- Default symmetric encryption algorithm that used to encrypt JWT claims set. -->
@@ -747,14 +756,23 @@
         -->
         <HandleAlreadyLoggedOutSessionsGracefully>{{oauth.handle_logout_gracefully}}</HandleAlreadyLoggedOutSessionsGracefully>
 
-        <!--
-        By enabling this property UMA permission information for the RPT can be retrieved through introspection response
-
-        Default value : false
-        Supported versions : IS 5.8.0 onwards
-        -->
         <Introspection>
+            <!--
+                By enabling this property UMA permission information for the RPT can be retrieved through introspection response
+
+                Default value : false
+                Supported versions : IS 5.8.0 onwards
+            -->
             <EnableDataProviders>{{oauth.grant_type.uma_ticket.retrieve_uma_permission_info_through_introspection}}</EnableDataProviders>
+            <!--
+                This config will remove any optional claims from introspection response. Before setting the response to the
+                introspection endpoint claims configured below will be removed.
+            -->
+             <FilteredClaims>
+                {% for claim in oauth.introspection.filtered_claims %}
+                <FilteredClaim>{{claim}}</FilteredClaim>
+                {% endfor %}
+             </FilteredClaims>
         </Introspection>
 
         {% if oauth.redirect_to_idp_error_page_on_error is sameas true %}
@@ -779,12 +797,14 @@
         <!--
         By enabling this feature, server will identify a JWT token at the introspection endpoint by attempting a JWT
         token parsing. If identified, introspection is performed by treating the token as a JWT access token.
+
         Important: Enabling this feature will validate the token using the available JWT token validator. Ex: In the
                    default pack, this will be Default JWT token validator. However, if the server issue custom JWT
                    tokens, which fails the available JWT token validator, the existing flow can break. For an example,
                    the default JWT token validator mandate to have the jti claim in the token. If a custom token issuer
                    does not include this claim, introspection breaks once this feature is enabled. In such scenarios,
                    a compatible JWT token validator should be deployed in the system prior to enabling this feature.
+
         Default value: false
         -->
         <EnableJWTTokenValidationDuringIntrospection>{{oauth.enable_jwt_token_validation_during_introspection}}</EnableJWTTokenValidationDuringIntrospection>
@@ -1059,7 +1079,8 @@
                 </ReCaptcha>
                 <Forced>
                     <Enable>{{identity_mgt.forced_challenge_questions.enable_forced_challenge_questions}}</Enable>
-                 </Forced>
+                </Forced>
+                <SkipOnInsufficientAnswers>{{identity_mgt.password_reset_challenge_questions.skip_on_insufficient_answers}}</SkipOnInsufficientAnswers>
             </Password>
             <Answer>
                 <Regex>{{identity_mgt.password_reset_challenge_questions.answer_regex}}</Regex>
@@ -1071,7 +1092,7 @@
                 If this property is Empty, there is no minimum number of mandatory questions to be answered.
                 If this property is configured to a positive integer, user must answer more or equal to that number of
                 questions.
-             -->
+            -->
             <MinQuestionsToAnswer>{{identity_mgt.challenge_questions.min_required_answers}}</MinQuestionsToAnswer>
         </Question>
         <ExpiryTime>{{identity_mgt.password_reset_email.reset_mail_validity}}</ExpiryTime>
@@ -1141,6 +1162,7 @@
             <EnableDetailedResponseBody>{{identity_mgt.user_self_registration.enable_detailed_api_response}}</EnableDetailedResponseBody>
         </API>
         <LockOnCreation>{{identity_mgt.user_self_registration.lock_on_creation}}</LockOnCreation>
+        <SendConfirmationOnCreation>{{identity_mgt.user_self_registration.send_confirmation_on_creation}}</SendConfirmationOnCreation>
         <Notification>
             <InternallyManage>{{identity_mgt.user_self_registration.notification.manage_internally}}</InternallyManage>
         </Notification>
@@ -1164,6 +1186,12 @@
                     <ExpiryTime>{{identity_mgt.user_claim_update.email.verification_email_validity}}</ExpiryTime>
                 </VerificationCode>
             </VerificationOnUpdate>
+            <!--
+                When updating the claim value, the verification notification can be controlled by sending an
+                additional temporary claim ('verifyEmail'/'verifyMobile') along with the update request.
+                To enable this option, 'UseVerifyClaim' should be set to true.
+            -->
+            <UseVerifyClaim>{{identity_mgt.user_claim_update.use_verify_claim}}</UseVerifyClaim>
             <NotificationOnUpdate>
                 <Enable>{{identity_mgt.user_claim_update.email.enable_notify_existing_email}}</Enable>
              </NotificationOnUpdate>
@@ -1179,7 +1207,7 @@
         <!-- When updating the claim value, the verification notification can be controlled by sending an additional
         temporary claim ('verifyEmail'/'verifyMobile') along with the update request. To enable this option,
         'UseVerifyClaim' should be set to true. -->
-         <UseVerifyClaim>{{identity_mgt.user_claim_update.use_verify_claim}}</UseVerifyClaim>
+        <UseVerifyClaim>{{identity_mgt.user_claim_update.use_verify_claim}}</UseVerifyClaim>
     </UserClaimUpdate>
 
      <AccountSuspension>
@@ -1226,6 +1254,17 @@
         <CheckAccountExist>{{authentication_policy.check_account_exist}}</CheckAccountExist>
     </AuthenticationPolicy>
 
+    <!--Application management service configurations-->
+    <ApplicationMgt>
+        <!--
+            Disabling this configuration will discard validating the application role for the user who initiates the
+            application operations. Disabling this configuration will not create application role for newly created SPs and
+            the application role will not be assigned to the app owner.
+            The default value of the configuration is true.
+        -->
+        <EnableRoleValidation>{{application_mgt.enable_role_validation}}</EnableRoleValidation>
+    </ApplicationMgt>
+
     <JITProvisioning>
         <UserNameProvisioningUI>{{authentication.jit_provisioning.username_provisioning_url}}</UserNameProvisioningUI>
         <PasswordProvisioningUI>{{authentication.jit_provisioning.password_provisioning_url}}</PasswordProvisioningUI>
@@ -1237,14 +1276,12 @@
         Disabling this configuration will allow to keep the provisioned entities as it is and  will update the outbound
         provisioning config rather than deleting the existing entries and add them as the new entries whenever updating
         the provisioning connector configurations.
-
         The default value of the configuration is true.
         -->
         <OutboundProvisioning>
             <ResetProvisioningEntitiesOnConfigUpdate>{{outbound_provisioning_management.reset_provisioning_entities_on_config_update}}</ResetProvisioningEntitiesOnConfigUpdate>
         </OutboundProvisioning>
     {% endif %}
-
     <EventListeners>
         <EventListener id="workflow"
                        type="org.wso2.carbon.user.core.listener.UserOperationEventListener"
@@ -1293,12 +1330,13 @@
             <Property name="Log.Token">false</Property>
         </EventListener>
         <EventListener id="mutual_tls_authenticator"
-                               type="org.wso2.carbon.identity.core.handler.AbstractIdentityHandler"
-                               name="org.wso2.carbon.identity.oauth2.token.handler.clientauth.mutualtls.MutualTLSClientAuthenticator"
-                               orderId="{{event.default_listener.mutual_tls_authenticator.priority}}"
-                               enable="{{event.default_listener.mutual_tls_authenticator.enable}}">
+                       type="org.wso2.carbon.identity.core.handler.AbstractIdentityHandler"
+                       name="org.wso2.carbon.identity.oauth2.token.handler.clientauth.mutualtls.MutualTLSClientAuthenticator"
+                       orderId="{{event.default_listener.mutual_tls_authenticator.priority}}"
+                       enable="{{event.default_listener.mutual_tls_authenticator.enable}}">
         </EventListener>
 
+        <!-- Basic OAuth client authenticator -->
         <EventListener id="basic_auth_client_authenticator"
                        type="org.wso2.carbon.identity.core.handler.AbstractIdentityHandler"
                        name="org.wso2.carbon.identity.oauth2.client.authentication.BasicAuthClientAuthenticator"
@@ -1378,6 +1416,11 @@
                        name="org.wso2.carbon.user.mgt.listeners.UserMgtFailureAuditLogger"
                        orderId="{{event.default_listener.user_failure_audit_logger.priority}}"
                        enable="{{event.default_listener.user_failure_audit_logger.enable}}"/>
+        <EventListener id="unique_claim_user_operation_event_listener"
+                       type="org.wso2.carbon.user.core.listener.UserOperationEventListener"
+                       name="org.wso2.carbon.identity.unique.claim.mgt.listener.UniqueClaimUserOperationEventListener"
+                       orderId="{{event.default_listener.unique_claim_user_operation_event_listener.priority}}"
+                       enable="{{event.default_listener.unique_claim_user_operation_event_listener.enable}}"/>
         <EventListener id="user_claim_audit_logger"
                        type="org.wso2.carbon.user.core.listener.UserOperationEventListener"
                        name="org.wso2.carbon.user.mgt.listeners.UserClaimsAuditLogger"
@@ -1583,7 +1626,8 @@
 
     <ResourceAccessControl {% if resource_access_control.default_access_allow is sameas false %} default-access="deny" {% endif %} {% if resource_access_control.disable_scope_validation is sameas true %} disable-scope-validation="true" {% endif %}>
         {% for resource in resource.access_control %}
-        <Resource context="{{resource.context}}" secured="{{resource.secure}}" http-method="{{resource.http_method}}">
+        <Resource context="{{resource.context}}" secured="{{resource.secure}}"
+                {% if resource.allowed_auth_handlers is defined %} allowed-auth-handlers="{{resource.allowed_auth_handlers|join(', ')}}" {% endif %} http-method="{{resource.http_method}}">
             {% for permission in resource.permissions %}
             <Permissions>{{permission}}</Permissions>
             {% endfor %}
@@ -2338,12 +2382,12 @@
     </LoggableUserClaims>
     {% endif %}
 
-     <!-- This configuration specifies enabling contextual param for audit logs. -->
-     <LoggableContextualParams>
+    <!-- This configuration specifies enabling contextual param for audit logs. -->
+    <LoggableContextualParams>
        {% for param in audit.log.contextual_param.params %}
         <contextual_param>{{param}}</contextual_param>
        {% endfor %}
-     </LoggableContextualParams>
+    </LoggableContextualParams>
 
     <!--Configuration Store properties-->
     <ConfigurationStore>
@@ -2373,6 +2417,24 @@
 
     <!-- Configuration for allowing an uninterrupted token building flow upon facing claim handling errors. -->
     <ContinueOnClaimHandlingError>{{continue_on_claim_handling_error.enable}}</ContinueOnClaimHandlingError>
+
+    <!--Disallowed characters regEx property-->
+    {% if user_identifier.disallowed.characters.regex is defined %}
+    <UserIdentifier>
+        <DisallowedCharacters>{{user_identifier.disallowed.characters.regex}}</DisallowedCharacters>
+    </UserIdentifier>
+    {% endif %}
+
+    {% if reverse_proxy_config is defined %}
+    <ReverseProxyConfig>
+        {% for config in reverse_proxy_config %}
+        <ReverseProxy>
+            <DefaultContext>{{config.default_context}}</DefaultContext>
+            <ProxyContext>{{config.proxy_context}}</ProxyContext>
+        </ReverseProxy>
+        {% endfor %}
+    </ReverseProxyConfig>
+    {% endif %}
 
     <!-- Configuration for preserving the current session and token when updating the password. -->
     <PasswordUpdate>
