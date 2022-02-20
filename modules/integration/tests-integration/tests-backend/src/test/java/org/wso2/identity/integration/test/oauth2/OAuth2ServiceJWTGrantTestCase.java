@@ -136,6 +136,7 @@ public class OAuth2ServiceJWTGrantTestCase extends OAuth2ServiceAbstractIntegrat
         identityProviderMgtServiceClient = new IdentityProviderMgtServiceClient(sessionCookie, backendURL);
         identityProviderMgtServiceClient.deleteIdP(issuer);
         resetISConfiguration();
+        serverConfigurationManager.restartForcefully();
     }
 
     @Test(description = "This test case tests the JWT self contained access token generation using password grant "
@@ -514,7 +515,39 @@ public class OAuth2ServiceJWTGrantTestCase extends OAuth2ServiceAbstractIntegrat
                 (getISResourceLocation() + File.separator + "oauth" + File.separator + fileName);
         serverConfigurationManager = new ServerConfigurationManager(isServer);
         serverConfigurationManager.applyConfigurationWithoutRestart(configuredTomlFile, defaultTomlFile, true);
+        changeISKeystores();
         serverConfigurationManager.restartForcefully();
+    }
+
+    private void changeISKeystores() throws Exception {
+
+        log.info("Replacing the default keystore and truststore");
+        File defaultKeystoreFile = getKeyStoreFile();
+        File configuredKeystoreFile =
+                new File(getISResourceLocation() + File.separator + "OAuth2ServiceJWTGrantTestCase"
+                        + File.separator + "wso2carbon.jks");
+        serverConfigurationManager.applyConfigurationWithoutRestart(configuredKeystoreFile, defaultKeystoreFile,
+                true);
+        File defaultTrustStore = getTrustStoreFile();
+        File configuredTruststoreFile =
+                new File(getISResourceLocation() + File.separator + "OAuth2ServiceJWTGrantTestCase"
+                        + File.separator + "client-truststore.jks");
+        serverConfigurationManager.applyConfigurationWithoutRestart(configuredTruststoreFile, defaultTrustStore,
+                true);
+    }
+
+    private File getKeyStoreFile() {
+
+        String carbonHome = Utils.getResidentCarbonHome();
+        return new File(carbonHome + File.separator + "repository" + File.separator + "resources" +
+                File.separator + "security" + File.separator + "wso2carbon.jks");
+    }
+
+    private File getTrustStoreFile() {
+
+        String carbonHome = Utils.getResidentCarbonHome();
+        return new File(carbonHome + File.separator + "repository" + File.separator + "resources" +
+                File.separator + "security" + File.separator + "client-truststore.jks");
     }
 
     /**
