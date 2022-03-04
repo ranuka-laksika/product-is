@@ -471,6 +471,7 @@
   "identity_mgt.user_claim_update.mobile.enable_verification": false,
   "identity_mgt.user_claim_update.mobile.verification_sms_otp_validity": "5",
   "identity_mgt.user_claim_update.use_verify_claim": false,
+  "identity_mgt.enable_user_claim_input_regex_validation": false,
   "identity_mgt_account_suspension.use_identity_claims": true,
   "identity_mgt.forced_challenge_questions.enable_forced_challenge_questions": false,
   "identity_mgt.challenge_questions.min_required_answers": "",
