@@ -2219,7 +2219,7 @@
         <Resource context="/x509-certificate-servlet(.*)" secured="false" http-method="all"/>
         <Resource context="/mepinauthenticationendpoint(.*)" secured="false" http-method="all"/>
         <Resource context="/identity/cas(.*)" secured="false" http-method="all"/>
-        <Resource context="/identity/saml/slo(.*)" secured="false" http-method="all"/>
+        <Resource context="(.*)/identity/saml/slo(.*)" secured="false" http-method="all"/>
         {% if session_extending_endpoint.enabled is sameas true %}
             <Resource context="(.*)/identity/extend-session(.*)" secured="false" http-method="all"/>
         {% endif %}
