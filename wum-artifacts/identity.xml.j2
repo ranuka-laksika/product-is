@@ -2451,4 +2451,7 @@
         <Enabled>{{session_extending_endpoint.enabled}}</Enabled>
     </SessionExtendingEndpoint>
     {% endif %}
+
+    <!-- Configuration for allowing users to introspect tokens from other tenants. -->
+    <AllowCrossTenantTokenIntrospection>{{oauth.introspect.allow_cross_tenant}}</AllowCrossTenantTokenIntrospection>
 </Server>
