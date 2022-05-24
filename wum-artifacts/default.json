@@ -1134,5 +1134,7 @@
   "password_update.preserve_logged_in_session": false,
 
   "identity_mgt.login_identifiers.enable" : false,
-  "identity_mgt.login_identifiers.primary_claim" : "http://wso2.org/claims/username"
+  "identity_mgt.login_identifiers.primary_claim" : "http://wso2.org/claims/username",
+
+  "show_pending_user_information.enable": false
 }
