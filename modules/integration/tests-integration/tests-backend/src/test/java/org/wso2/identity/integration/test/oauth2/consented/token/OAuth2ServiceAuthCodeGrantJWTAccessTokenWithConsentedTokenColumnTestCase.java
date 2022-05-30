@@ -1,3 +1,20 @@
+/*
+ *  Copyright (c) 2022, WSO2 Inc. (http://www.wso2.com).
+ *
+ *  WSO2 Inc. licenses this file to you under the Apache License,
+ *  Version 2.0 (the "License"); you may not use this file except
+ *  in compliance with the License.
+ *  You may obtain a copy of the License at
+ *
+ *  http://www.apache.org/licenses/LICENSE-2.0
+ *
+ *  Unless required by applicable law or agreed to in writing, software
+ *  distributed under the License is distributed on an "AS IS" BASIS,
+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  See the License for the specific language governing permissions and
+ *  limitations under the License.
+ */
+
 package org.wso2.identity.integration.test.oauth2.consented.token;
 
 import com.nimbusds.oauth2.sdk.AuthorizationCode;
@@ -17,6 +34,7 @@ import com.nimbusds.oauth2.sdk.token.RefreshToken;
 import com.nimbusds.openid.connect.sdk.OIDCTokenResponse;
 import com.nimbusds.openid.connect.sdk.OIDCTokenResponseParser;
 import com.nimbusds.openid.connect.sdk.token.OIDCTokens;
+
 import org.apache.commons.codec.binary.Base64;
 import org.apache.http.Header;
 import org.apache.http.HttpResponse;
@@ -46,11 +64,10 @@ import java.util.Map;
 public class OAuth2ServiceAuthCodeGrantJWTAccessTokenWithConsentedTokenColumnTestCase extends
         OAuth2ServiceWithConsentedTokenColumnAbstractIntegrationTest {
 
+    private final List<NameValuePair> consentParameters = new ArrayList<>();
     private String sessionDataKeyConsent;
     private String sessionDataKey;
     private String authorizationCode;
-
-    private final List<NameValuePair> consentParameters = new ArrayList<>();
 
     @BeforeClass(alwaysRun = true)
     public void testInit() throws Exception {
@@ -84,25 +101,20 @@ public class OAuth2ServiceAuthCodeGrantJWTAccessTokenWithConsentedTokenColumnTes
         urlParameters.add(new BasicNameValuePair("authorize", OAuth2Constant.AUTHORIZE_PARAM));
         urlParameters.add(new BasicNameValuePair("scope", OAuth2Constant.OAUTH2_SCOPE_OPENID));
 
-        HttpResponse response =
-                sendPostRequestWithParameters(client, urlParameters,
-                        OAuth2Constant.AUTHORIZED_USER_URL);
+        HttpResponse response = sendPostRequestWithParameters(client, urlParameters,
+                OAuth2Constant.AUTHORIZED_USER_URL);
         Assert.assertNotNull(response, "Authorization request failed. Authorized response is null");
 
-        Header locationHeader =
-                response.getFirstHeader(OAuth2Constant.HTTP_RESPONSE_HEADER_LOCATION);
-        Assert.assertNotNull(locationHeader,
-                "Authorization request failed. Authorized response header is null");
+        Header locationHeader = response.getFirstHeader(OAuth2Constant.HTTP_RESPONSE_HEADER_LOCATION);
+        Assert.assertNotNull(locationHeader, "Authorization request failed. Authorized response header is null");
         EntityUtils.consume(response.getEntity());
 
         response = sendGetRequest(client, locationHeader.getValue());
-        Assert.assertNotNull(response,
-                "Authorization request failed. Authorized user response is null.");
+        Assert.assertNotNull(response, "Authorization request failed. Authorized user response is null.");
 
         Map<String, Integer> keyPositionMap = new HashMap<>(1);
         keyPositionMap.put("name=\"sessionDataKey\"", 1);
-        List<DataExtractUtil.KeyValue> keyValues =
-                DataExtractUtil.extractDataFromResponse(response, keyPositionMap);
+        List<DataExtractUtil.KeyValue> keyValues = DataExtractUtil.extractDataFromResponse(response, keyPositionMap);
         Assert.assertNotNull(keyValues, "sessionDataKey key value is null");
 
         sessionDataKey = keyValues.get(0).getValue();
@@ -116,8 +128,7 @@ public class OAuth2ServiceAuthCodeGrantJWTAccessTokenWithConsentedTokenColumnTes
         Assert.assertNotNull(response, "Login request failed. response is null.");
 
         EntityUtils.consume(response.getEntity());
-        Header locationHeader =
-                response.getFirstHeader(OAuth2Constant.HTTP_RESPONSE_HEADER_LOCATION);
+        Header locationHeader = response.getFirstHeader(OAuth2Constant.HTTP_RESPONSE_HEADER_LOCATION);
         Assert.assertNotNull(locationHeader, "Login response header is null");
         response = sendConsentGetRequest(locationHeader.getValue(), consentParameters);
         // Remove the consent from last two claims (email and given_name claims).
@@ -125,9 +136,8 @@ public class OAuth2ServiceAuthCodeGrantJWTAccessTokenWithConsentedTokenColumnTes
         consentParameters.remove(1);
         Map<String, Integer> keyPositionMap = new HashMap<>(1);
         keyPositionMap.put("name=\"sessionDataKeyConsent\"", 1);
-        List<DataExtractUtil.KeyValue> keyValues =
-                DataExtractUtil.extractSessionConsentDataFromResponse(response,
-                        keyPositionMap);
+        List<DataExtractUtil.KeyValue> keyValues = DataExtractUtil.extractSessionConsentDataFromResponse(response,
+                keyPositionMap);
         Assert.assertNotNull(keyValues, "SessionDataKeyConsent key value is null");
 
         sessionDataKeyConsent = keyValues.get(0).getValue();
@@ -141,8 +151,7 @@ public class OAuth2ServiceAuthCodeGrantJWTAccessTokenWithConsentedTokenColumnTes
         HttpResponse response = sendApprovalPostWithConsent(client, sessionDataKeyConsent, consentParameters);
         Assert.assertNotNull(response, "Approval request failed. response is invalid.");
 
-        Header locationHeader =
-                response.getFirstHeader(OAuth2Constant.HTTP_RESPONSE_HEADER_LOCATION);
+        Header locationHeader = response.getFirstHeader(OAuth2Constant.HTTP_RESPONSE_HEADER_LOCATION);
         Assert.assertNotNull(locationHeader, "Approval request failed. Location header is null.");
         EntityUtils.consume(response.getEntity());
 
@@ -151,9 +160,8 @@ public class OAuth2ServiceAuthCodeGrantJWTAccessTokenWithConsentedTokenColumnTes
 
         Map<String, Integer> keyPositionMap = new HashMap<>(1);
         keyPositionMap.put("Authorization Code", 1);
-        List<DataExtractUtil.KeyValue> keyValues =
-                DataExtractUtil.extractTableRowDataFromResponse(response,
-                        keyPositionMap);
+        List<DataExtractUtil.KeyValue> keyValues = DataExtractUtil.extractTableRowDataFromResponse(response,
+                keyPositionMap);
         Assert.assertNotNull(response, "Authorization Code key value is invalid.");
 
         assert keyValues != null;
@@ -166,8 +174,8 @@ public class OAuth2ServiceAuthCodeGrantJWTAccessTokenWithConsentedTokenColumnTes
     public void testGetAccessToken() throws Exception {
 
         URI callbackURI = new URI(OAuth2Constant.CALLBACK_URL);
-        AuthorizationCodeGrant authorizationCodeGrant = new AuthorizationCodeGrant(new AuthorizationCode(
-                authorizationCode), callbackURI);
+        AuthorizationCodeGrant authorizationCodeGrant =
+                new AuthorizationCodeGrant(new AuthorizationCode(authorizationCode), callbackURI);
         ClientID clientID = new ClientID(consumerKey);
         Secret clientSecret = new Secret(consumerSecret);
         ClientAuthentication clientAuth = new ClientSecretBasic(clientID, clientSecret);
@@ -180,8 +188,8 @@ public class OAuth2ServiceAuthCodeGrantJWTAccessTokenWithConsentedTokenColumnTes
 
         TokenResponse tokenResponse = OIDCTokenResponseParser.parse(tokenHTTPResp);
         Assert.assertNotNull(tokenResponse, "Token response of JWT access token response is null.");
-        Assert.assertFalse(tokenResponse instanceof TokenErrorResponse, "JWT access token response contains" +
-                " errors.");
+        Assert.assertFalse(tokenResponse instanceof TokenErrorResponse, "JWT access token response contains "
+                + "errors.");
 
         OIDCTokenResponse oidcTokenResponse = (OIDCTokenResponse) tokenResponse;
         OIDCTokens oidcTokens = oidcTokenResponse.getOIDCTokens();
@@ -194,10 +202,10 @@ public class OAuth2ServiceAuthCodeGrantJWTAccessTokenWithConsentedTokenColumnTes
         org.json.simple.JSONObject userInfoEndpointResponse = sendRequestToUserInfoEndpoint();
         String country = userInfoEndpointResponse.get(COUNTRY_OIDC_CLAIM).toString();
         Assert.assertEquals(COUNTRY, country, "Incorrect country claim value");
-        Assert.assertNull(userInfoEndpointResponse.get(EMAIL_OIDC_CLAIM), "A value for email " +
-                "claim is present in the response.");
-        Assert.assertNull(userInfoEndpointResponse.get(GIVEN_NAME_OIDC_CLAIM), "A value for " +
-                "givenName claim is present in the response.");
+        Assert.assertNull(userInfoEndpointResponse.get(EMAIL_OIDC_CLAIM), "A value for email claim is present in"
+                + " the response.");
+        Assert.assertNull(userInfoEndpointResponse.get(GIVEN_NAME_OIDC_CLAIM), "A value for givenName claim is "
+                + "present in the response.");
     }
 
     @Test(description = "This test case tests refresh token flow of JWTBearerGrant.", dependsOnMethods = "testClaims")
@@ -219,20 +227,20 @@ public class OAuth2ServiceAuthCodeGrantJWTAccessTokenWithConsentedTokenColumnTes
         // Get the user info from the JWT access token.
         JSONObject jwtJsonObject = new JSONObject(new String(Base64.decodeBase64(accessToken.split("\\.")[1])));
         String country = jwtJsonObject.get(COUNTRY_OIDC_CLAIM).toString();
-        Assert.assertEquals(COUNTRY, country, "Requested user claim (Country) is not present in the " +
-                "JWT access token.");
-        Assert.assertTrue(jwtJsonObject.isNull(EMAIL_OIDC_CLAIM), "Non-consented user claim (Email) is" +
-                " present in the JWT access token.");
-        Assert.assertTrue(jwtJsonObject.isNull(GIVEN_NAME_OIDC_CLAIM), "Non-consented user claim " +
-                "(Given Name) is present in the JWT access token.");
+        Assert.assertEquals(COUNTRY, country, "Requested user claim (Country) is not present in the JWT access "
+                + "token.");
+        Assert.assertTrue(jwtJsonObject.isNull(EMAIL_OIDC_CLAIM), "Non-consented user claim (Email) is present "
+                + "in the JWT access token.");
+        Assert.assertTrue(jwtJsonObject.isNull(GIVEN_NAME_OIDC_CLAIM), "Non-consented user claim (Given Name) is"
+                + " present in the JWT access token.");
 
         // Get the user info from the ID token.
         Assert.assertEquals(oidcTokens.getIDToken().getJWTClaimsSet().getClaim(COUNTRY_OIDC_CLAIM), COUNTRY,
                 "Requested user claims is not returned back in self contained access token based on password "
                         + "claim.");
-        Assert.assertNull(oidcTokens.getIDToken().getJWTClaimsSet().getClaim(EMAIL_OIDC_CLAIM),
-                "Non-requested user claim (email) is returned back with the ID Token.");
-        Assert.assertNull(oidcTokens.getIDToken().getJWTClaimsSet().getClaim(GIVEN_NAME_OIDC_CLAIM),
-                "Non-requested user claim (given_name) is returned back with the ID Token.");
+        Assert.assertNull(oidcTokens.getIDToken().getJWTClaimsSet().getClaim(EMAIL_OIDC_CLAIM), "Non-requested user "
+                + "claim (email) is returned back with the ID Token.");
+        Assert.assertNull(oidcTokens.getIDToken().getJWTClaimsSet().getClaim(GIVEN_NAME_OIDC_CLAIM), "Non-requested "
+                + "user claim (given_name) is returned back with the ID Token.");
     }
 }

@@ -1,3 +1,20 @@
+/*
+ *  Copyright (c) 2022, WSO2 Inc. (http://www.wso2.com).
+ *
+ *  WSO2 Inc. licenses this file to you under the Apache License,
+ *  Version 2.0 (the "License"); you may not use this file except
+ *  in compliance with the License.
+ *  You may obtain a copy of the License at
+ *
+ *  http://www.apache.org/licenses/LICENSE-2.0
+ *
+ *  Unless required by applicable law or agreed to in writing, software
+ *  distributed under the License is distributed on an "AS IS" BASIS,
+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  See the License for the specific language governing permissions and
+ *  limitations under the License.
+ */
+
 package org.wso2.identity.integration.test.oauth2.consented.token;
 
 import com.nimbusds.oauth2.sdk.AuthorizationGrant;
@@ -17,6 +34,7 @@ import com.nimbusds.oauth2.sdk.token.RefreshToken;
 import com.nimbusds.openid.connect.sdk.OIDCTokenResponse;
 import com.nimbusds.openid.connect.sdk.OIDCTokenResponseParser;
 import com.nimbusds.openid.connect.sdk.token.OIDCTokens;
+
 import org.apache.commons.codec.binary.Base64;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -57,8 +75,8 @@ public class OAuth2ServicePasswordGrantJWTAccessTokenWithConsentedTokenColumnTes
 
     @Test(description = "This test case tests the JWT access token generation using password grant type.",
             dependsOnMethods = "testRegisterApplication")
-    public void testPasswordGrantBasedAccessTokenGeneration()
-            throws IOException, URISyntaxException, ParseException, java.text.ParseException, JSONException {
+    public void testPasswordGrantBasedAccessTokenGeneration() throws IOException, URISyntaxException, ParseException,
+            java.text.ParseException, JSONException {
 
         Secret password = new Secret(PASSWORD);
         AuthorizationGrant passwordGrant = new ResourceOwnerPasswordCredentialsGrant(USERNAME, password);
@@ -74,17 +92,15 @@ public class OAuth2ServicePasswordGrantJWTAccessTokenWithConsentedTokenColumnTes
 
         TokenResponse tokenResponse = OIDCTokenResponseParser.parse(tokenHTTPResp);
         Assert.assertNotNull(tokenResponse, "Token response of JWT access token response is null.");
-        Assert.assertFalse(tokenResponse instanceof TokenErrorResponse, "JWT access token response contains" +
-                " errors.");
-
+        Assert.assertFalse(tokenResponse instanceof TokenErrorResponse, "JWT access token response contains errors.");
         OIDCTokenResponse oidcTokenResponse = (OIDCTokenResponse) tokenResponse;
         OIDCTokens oidcTokens = oidcTokenResponse.getOIDCTokens();
         validateUserClaims(oidcTokens);
 
     }
 
-    @Test(description = "This test case tests refresh token flow of JWTBearerGrant.",
-            dependsOnMethods = "testPasswordGrantBasedAccessTokenGeneration")
+    @Test(description = "This test case tests refresh token flow of JWTBearerGrant.", dependsOnMethods =
+            "testPasswordGrantBasedAccessTokenGeneration")
     public void testRefreshTokenFlow() throws Exception {
         for (int i = 0; i < 3; i++) { // Test the refresh token flow for 3 times.
             AuthorizationGrant refreshGrant = new RefreshTokenGrant(new RefreshToken(refreshToken));
@@ -93,8 +109,8 @@ public class OAuth2ServicePasswordGrantJWTAccessTokenWithConsentedTokenColumnTes
         }
     }
 
-    @Test(groups = "wso2.is", description = "Validate the user claim values",
-            dependsOnMethods = "testPasswordGrantBasedAccessTokenGeneration")
+    @Test(groups = "wso2.is", description = "Validate the user claim values", dependsOnMethods =
+            "testPasswordGrantBasedAccessTokenGeneration")
     public void testClaims() throws Exception {
         org.json.simple.JSONObject userInfoEndpointResponse = sendRequestToUserInfoEndpoint();
 
@@ -107,33 +123,30 @@ public class OAuth2ServicePasswordGrantJWTAccessTokenWithConsentedTokenColumnTes
         Assert.assertEquals(USER_EMAIL, email, "Incorrect email claim value");
     }
 
-    private void validateUserClaims(OIDCTokens oidcTokens) throws JSONException,
-            java.text.ParseException {
+    private void validateUserClaims(OIDCTokens oidcTokens) throws JSONException, java.text.ParseException {
         Assert.assertNotNull(oidcTokens, "OIDC Tokens object is null in JWT token");
         accessToken = oidcTokens.getAccessToken().getValue();
         refreshToken = oidcTokens.getRefreshToken().getValue(); // Get the new refresh token.
 
         // Get the user info from the JWT access token.
-        org.json.JSONObject jwtJsonObject = new org.json.JSONObject(new String(Base64.decodeBase64(
-                accessToken.split("\\.")[1])));
+        org.json.JSONObject jwtJsonObject = new org.json.JSONObject(new String(Base64.decodeBase64(accessToken.split(
+                "\\.")[1])));
         String country = jwtJsonObject.get(COUNTRY_OIDC_CLAIM).toString();
         String email = jwtJsonObject.get(EMAIL_OIDC_CLAIM).toString();
         String givenName = jwtJsonObject.get(GIVEN_NAME_OIDC_CLAIM).toString();
 
         // Check the user info of the JWT access token.
-        Assert.assertEquals(COUNTRY, country, "Requested user claim (country) is not present" +
-                " in the JWT access token.");
-        Assert.assertEquals(USER_EMAIL, email, "Requested user claim (email) is not present in the " +
-                "JWT access token.");
-        Assert.assertEquals(GIVEN_NAME, givenName, "Requested user claim (given_name) is not" +
-                " present in the JWT access token.");
+        Assert.assertEquals(COUNTRY, country, "Requested user claim (country) is not present in the JWT access token.");
+        Assert.assertEquals(USER_EMAIL, email, "Requested user claim (email) is not present in the JWT access token.");
+        Assert.assertEquals(GIVEN_NAME, givenName, "Requested user claim (given_name) is not present in the JWT "
+                + "access token.");
 
         // Check the user info of the ID token.
         Assert.assertEquals(oidcTokens.getIDToken().getJWTClaimsSet().getClaim(COUNTRY_OIDC_CLAIM), COUNTRY,
                 "Requested user claims is not returned back with the ID token.");
         Assert.assertEquals(oidcTokens.getIDToken().getJWTClaimsSet().getClaim(EMAIL_OIDC_CLAIM), USER_EMAIL,
                 "Requested user claims is not returned back with the ID token.");
-        Assert.assertEquals(oidcTokens.getIDToken().getJWTClaimsSet().getClaim(GIVEN_NAME_OIDC_CLAIM),
-                GIVEN_NAME, "Requested user claims is not returned back with the ID token.");
+        Assert.assertEquals(oidcTokens.getIDToken().getJWTClaimsSet().getClaim(GIVEN_NAME_OIDC_CLAIM), GIVEN_NAME,
+                "Requested user claims is not returned back with the ID token.");
     }
 }

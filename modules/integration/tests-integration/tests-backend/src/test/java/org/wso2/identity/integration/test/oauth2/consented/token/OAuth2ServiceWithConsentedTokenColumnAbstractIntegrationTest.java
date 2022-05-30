@@ -1,3 +1,20 @@
+/*
+ *  Copyright (c) 2022, WSO2 Inc. (http://www.wso2.com).
+ *
+ *  WSO2 Inc. licenses this file to you under the Apache License,
+ *  Version 2.0 (the "License"); you may not use this file except
+ *  in compliance with the License.
+ *  You may obtain a copy of the License at
+ *
+ *  http://www.apache.org/licenses/LICENSE-2.0
+ *
+ *  Unless required by applicable law or agreed to in writing, software
+ *  distributed under the License is distributed on an "AS IS" BASIS,
+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  See the License for the specific language governing permissions and
+ *  limitations under the License.
+ */
+
 package org.wso2.identity.integration.test.oauth2.consented.token;
 
 import com.nimbusds.oauth2.sdk.AuthorizationGrant;
@@ -14,6 +31,7 @@ import com.nimbusds.oauth2.sdk.id.ClientID;
 import com.nimbusds.openid.connect.sdk.OIDCTokenResponse;
 import com.nimbusds.openid.connect.sdk.OIDCTokenResponseParser;
 import com.nimbusds.openid.connect.sdk.token.OIDCTokens;
+
 import org.apache.http.Header;
 import org.apache.http.HttpResponse;
 import org.apache.http.NameValuePair;
@@ -43,7 +61,8 @@ import java.util.List;
 /**
  * OAuth2 test with Consented Token column integration abstraction.
  */
-public class OAuth2ServiceWithConsentedTokenColumnAbstractIntegrationTest extends OAuth2ServiceAbstractIntegrationTest {
+public class OAuth2ServiceWithConsentedTokenColumnAbstractIntegrationTest extends
+        OAuth2ServiceAbstractIntegrationTest {
 
     protected static final String GIVEN_NAME_CLAIM_URI = "http://wso2.org/claims/givenname";
     protected static final String COUNTRY_CLAIM_URI = "http://wso2.org/claims/country";
@@ -75,8 +94,8 @@ public class OAuth2ServiceWithConsentedTokenColumnAbstractIntegrationTest extend
         appDTO.setApplicationName(OAuth2Constant.OAUTH_APPLICATION_NAME);
         appDTO.setCallbackUrl(OAuth2Constant.CALLBACK_URL);
         appDTO.setOAuthVersion(OAuth2Constant.OAUTH_VERSION_2);
-        appDTO.setGrantTypes("authorization_code implicit password client_credentials refresh_token "
-                + "urn:ietf:params:oauth:grant-type:saml2-bearer iwa:ntlm");
+        appDTO.setGrantTypes("authorization_code implicit password client_credentials refresh_token urn:ietf"
+                + ":params:oauth:grant-type:saml2-bearer iwa:ntlm");
         appDTO.setTokenType("JWT"); // To get access token in JWT format.
         appDTO = createApplication(appDTO);
         UpdateApplicationClaimConfig();
@@ -126,8 +145,8 @@ public class OAuth2ServiceWithConsentedTokenColumnAbstractIntegrationTest extend
         return claim;
     }
 
-    protected OIDCTokens makeTokenRequest(AuthorizationGrant authorizationGrant)
-            throws URISyntaxException, IOException, ParseException {
+    protected OIDCTokens makeTokenRequest(AuthorizationGrant authorizationGrant) throws URISyntaxException,
+            IOException, ParseException {
 
         ClientID clientID = new ClientID(consumerKey);
         Secret clientSecret = new Secret(consumerSecret);
@@ -151,8 +170,8 @@ public class OAuth2ServiceWithConsentedTokenColumnAbstractIntegrationTest extend
         return oidcTokens;
     }
 
-    protected HttpResponse sendConsentGetRequest(String locationURL, List<NameValuePair>
-            consentRequiredClaimsFromResponse) throws Exception {
+    protected HttpResponse sendConsentGetRequest(String locationURL,
+            List<NameValuePair> consentRequiredClaimsFromResponse) throws Exception {
 
         HttpClient httpClientWithoutAutoRedirections = HttpClientBuilder.create().disableRedirectHandling().build();
         HttpGet getRequest = new HttpGet(locationURL);
