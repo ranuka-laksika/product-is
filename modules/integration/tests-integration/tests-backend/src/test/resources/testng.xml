@@ -17,7 +17,6 @@
             <class name="org.wso2.identity.integration.test.base.TomcatInitializerTestCase"/>
         </classes>
     </test>
-
     <test name="is-tests-default-configuration-sts" preserve-order="true" parallel="false" group-by-instances="true">
         <!-- Active sts test case needs to run before passive sts test case-->
         <classes>
@@ -236,6 +235,13 @@
         <classes>
             <class name="org.wso2.identity.integration.test.oauth2.OAuth2ServiceAuthCodeGrantOpenIdRequestObjectTestCase"/>
             <class name="org.wso2.identity.integration.test.oauth2.OAuth2ServiceAuthCodeGrantOpenIdTestCase"/>
+        </classes>
+    </test>
+    <test name="is-tests-oauth-consented-token-enabled" preserve-order="true" parallel="false" group-by-instances="true">
+        <classes>
+            <class name="org.wso2.identity.integration.test.oauth2.consented.token.JWTAccessTokenWithConsentedTokenColumnInitializerTestCase"/>
+            <class name="org.wso2.identity.integration.test.oauth2.consented.token.OAuth2ServiceAuthCodeGrantJWTAccessTokenWithConsentedTokenColumnTestCase"/>
+            <class name="org.wso2.identity.integration.test.oauth2.consented.token.OAuth2ServicePasswordGrantJWTAccessTokenWithConsentedTokenColumnTestCase"/>
         </classes>
     </test>
     <test name="is-analytics-tests-deprecated-config" preserve-order="true" parallel="false" group-by-instances="true">
