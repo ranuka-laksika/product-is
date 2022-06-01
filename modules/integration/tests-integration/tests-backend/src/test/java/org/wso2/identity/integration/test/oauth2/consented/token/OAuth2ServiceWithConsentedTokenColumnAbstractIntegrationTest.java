@@ -80,16 +80,19 @@ public class OAuth2ServiceWithConsentedTokenColumnAbstractIntegrationTest extend
     protected String refreshToken;
 
     protected void initConsentedTokenTest() throws Exception {
+
         super.init(TestUserMode.SUPER_TENANT_USER);
         client = HttpClientBuilder.create().build();
         remoteUSMServiceClient.addUser(USERNAME, PASSWORD, new String[]{"admin"}, getUserClaims(), "default", true);
     }
 
     protected void removeUser() throws Exception {
+
         remoteUSMServiceClient.deleteUser(USERNAME);
     }
 
     protected void registerApplication() throws Exception {
+
         OAuthConsumerAppDTO appDTO = new OAuthConsumerAppDTO();
         appDTO.setApplicationName(OAuth2Constant.OAUTH_APPLICATION_NAME);
         appDTO.setCallbackUrl(OAuth2Constant.CALLBACK_URL);
@@ -107,8 +110,8 @@ public class OAuth2ServiceWithConsentedTokenColumnAbstractIntegrationTest extend
     }
 
     protected JSONObject sendRequestToUserInfoEndpoint() throws IOException {
-        HttpGet request = new HttpGet(OAuth2Constant.USER_INFO_ENDPOINT);
 
+        HttpGet request = new HttpGet(OAuth2Constant.USER_INFO_ENDPOINT);
         request.setHeader("User-Agent", OAuth2Constant.USER_AGENT);
         request.setHeader("Authorization", "Bearer " + accessToken);
         request.setHeader("Content-Type", "application/x-www-form-urlencoded;charset=UTF-8");
@@ -122,6 +125,7 @@ public class OAuth2ServiceWithConsentedTokenColumnAbstractIntegrationTest extend
     }
 
     public HttpResponse sendLoginPost(HttpClient client, String sessionDataKey) throws IOException {
+
         List<NameValuePair> urlParameters = new ArrayList<>();
         urlParameters.add(new BasicNameValuePair("username", USERNAME));
         urlParameters.add(new BasicNameValuePair("password", PASSWORD));
@@ -131,6 +135,7 @@ public class OAuth2ServiceWithConsentedTokenColumnAbstractIntegrationTest extend
     }
 
     protected ClaimValue[] getUserClaims() {
+
         ClaimValue[] claimValues = new ClaimValue[3];
         claimValues[0] = getClaimValue(EMAIL_CLAIM_URI, USER_EMAIL);
         claimValues[1] = getClaimValue(GIVEN_NAME_CLAIM_URI, GIVEN_NAME);
@@ -139,6 +144,7 @@ public class OAuth2ServiceWithConsentedTokenColumnAbstractIntegrationTest extend
     }
 
     private ClaimValue getClaimValue(String claimURL, String claimVal) {
+
         ClaimValue claim = new ClaimValue();
         claim.setClaimURI(claimURL);
         claim.setValue(claimVal);
@@ -186,6 +192,7 @@ public class OAuth2ServiceWithConsentedTokenColumnAbstractIntegrationTest extend
     }
 
     protected void resetVariables() {
+
         accessToken = null;
         refreshToken = null;
         consumerKey = null;
