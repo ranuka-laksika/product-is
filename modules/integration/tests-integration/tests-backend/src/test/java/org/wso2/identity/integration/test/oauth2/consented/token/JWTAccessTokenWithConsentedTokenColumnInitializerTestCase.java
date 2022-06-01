@@ -21,7 +21,9 @@ import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
 import org.wso2.carbon.automation.test.utils.dbutils.H2DataBaseManager;
 import org.wso2.carbon.integration.common.utils.mgt.ServerConfigurationManager;
+import org.wso2.identity.integration.test.util.Utils;
 
+import java.io.File;
 import java.sql.SQLException;
 
 /**
@@ -36,6 +38,7 @@ public class JWTAccessTokenWithConsentedTokenColumnInitializerTestCase extends
     public void initConfiguration() throws Exception {
 
         super.init();
+        setSystemProperties();
         changeISConfiguration();
     }
 
@@ -49,7 +52,8 @@ public class JWTAccessTokenWithConsentedTokenColumnInitializerTestCase extends
 
         serverConfigurationManager = new ServerConfigurationManager(isServer);
         addConsentedTokenColumn();
-        serverConfigurationManager.restartGracefully();
+        changeISKeystores();
+        serverConfigurationManager.restartForcefully();
     }
 
     private void resetISConfiguration() throws Exception {
@@ -121,6 +125,41 @@ public class JWTAccessTokenWithConsentedTokenColumnInitializerTestCase extends
                 Thread.sleep(10000);
             }
         }
+    }
+
+    private void changeISKeystores() throws Exception {
+
+        log.info("Replacing the default keystore and truststore");
+        File defaultKeystoreFile = getKeyStoreFile();
+        File configuredKeystoreFile = new File(getISResourceLocation() + File.separator +
+                "OAuth2ServiceJWTGrantTestCase" + File.separator + "wso2carbon.jks");
+        serverConfigurationManager.applyConfigurationWithoutRestart(configuredKeystoreFile, defaultKeystoreFile, true);
+        File defaultTrustStore = getTrustStoreFile();
+        File configuredTruststoreFile = new File(getISResourceLocation() + File.separator +
+                "OAuth2ServiceJWTGrantTestCase" + File.separator + "client-truststore.jks");
+        serverConfigurationManager.applyConfigurationWithoutRestart(configuredTruststoreFile, defaultTrustStore, true);
+    }
+
+    private File getKeyStoreFile() {
+
+        String carbonHome = Utils.getResidentCarbonHome();
+        return new File(carbonHome + File.separator + "repository" + File.separator + "resources" + File.separator +
+                "security" + File.separator + "wso2carbon.jks");
+    }
+
+    private File getTrustStoreFile() {
+
+        String carbonHome = Utils.getResidentCarbonHome();
+        return new File(carbonHome + File.separator + "repository" + File.separator + "resources" + File.separator +
+                "security" + File.separator + "client-truststore.jks");
+    }
+
+    private void setSystemProperties() {
+
+        System.setProperty("javax.net.ssl.trustStore", getISResourceLocation() + File.separator +
+                "OAuth2ServiceJWTGrantTestCase" + File.separator + "client-truststore.jks");
+        System.setProperty("javax.net.ssl.trustStorePassword", "wso2carbon");
+        System.setProperty("javax.net.ssl.trustStoreType", "JKS");
     }
 
 }
