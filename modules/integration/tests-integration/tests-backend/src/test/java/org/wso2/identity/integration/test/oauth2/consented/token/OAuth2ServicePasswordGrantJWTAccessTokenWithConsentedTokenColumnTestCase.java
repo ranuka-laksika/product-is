@@ -70,6 +70,7 @@ public class OAuth2ServicePasswordGrantJWTAccessTokenWithConsentedTokenColumnTes
 
     @Test(groups = "wso2.is", description = "Check Oauth2 application registration")
     public void testRegisterApplication() throws Exception {
+
         registerApplication();
     }
 
@@ -102,6 +103,7 @@ public class OAuth2ServicePasswordGrantJWTAccessTokenWithConsentedTokenColumnTes
     @Test(description = "This test case tests refresh token flow of JWTBearerGrant.", dependsOnMethods =
             "testPasswordGrantBasedAccessTokenGeneration")
     public void testRefreshTokenFlow() throws Exception {
+
         for (int i = 0; i < 3; i++) { // Test the refresh token flow for 3 times.
             AuthorizationGrant refreshGrant = new RefreshTokenGrant(new RefreshToken(refreshToken));
             OIDCTokens oidcTokens = makeTokenRequest(refreshGrant);
@@ -112,8 +114,8 @@ public class OAuth2ServicePasswordGrantJWTAccessTokenWithConsentedTokenColumnTes
     @Test(groups = "wso2.is", description = "Validate the user claim values", dependsOnMethods =
             "testPasswordGrantBasedAccessTokenGeneration")
     public void testClaims() throws Exception {
-        org.json.simple.JSONObject userInfoEndpointResponse = sendRequestToUserInfoEndpoint();
 
+        org.json.simple.JSONObject userInfoEndpointResponse = sendRequestToUserInfoEndpoint();
         String country = userInfoEndpointResponse.get(COUNTRY_OIDC_CLAIM).toString();
         String email = userInfoEndpointResponse.get(EMAIL_OIDC_CLAIM).toString();
         String givenName = userInfoEndpointResponse.get(GIVEN_NAME_OIDC_CLAIM).toString();
@@ -124,6 +126,7 @@ public class OAuth2ServicePasswordGrantJWTAccessTokenWithConsentedTokenColumnTes
     }
 
     private void validateUserClaims(OIDCTokens oidcTokens) throws JSONException, java.text.ParseException {
+
         Assert.assertNotNull(oidcTokens, "OIDC Tokens object is null in JWT token");
         accessToken = oidcTokens.getAccessToken().getValue();
         refreshToken = oidcTokens.getRefreshToken().getValue(); // Get the new refresh token.
