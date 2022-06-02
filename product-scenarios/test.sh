@@ -18,6 +18,7 @@ set -o xtrace
 
 HOME=`pwd`
 TEST_SCRIPT=test.sh
+MVNSTATE=1
 
 function usage()
 {
@@ -95,6 +96,7 @@ mvn clean install:install-file \
     -Dfile=${HOME}/org.wso2.carbon.identity.oauth.stub-6.4.2.jar
 mvn clean install -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn \
 -fae -B -f ./pom.xml
+MVNSTATE=$?
 
 
 #=============== Copy Surefire Reports ===========================================
