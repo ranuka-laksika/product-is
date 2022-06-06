@@ -66,7 +66,7 @@ public class OAuth2ServiceWithConsentedTokenColumnAbstractIntegrationTest extend
 
     protected static final String GIVEN_NAME_CLAIM_URI = "http://wso2.org/claims/givenname";
     protected static final String COUNTRY_CLAIM_URI = "http://wso2.org/claims/country";
-    protected static final String USERNAME = "jwtUser";
+    protected static final String USERNAME = "TestUser_1";
     protected static final String PASSWORD = "pass123";
     protected static final String COUNTRY = "Country";
     protected static final String GIVEN_NAME = "TestName";
@@ -83,6 +83,10 @@ public class OAuth2ServiceWithConsentedTokenColumnAbstractIntegrationTest extend
 
         super.init(TestUserMode.SUPER_TENANT_USER);
         client = HttpClientBuilder.create().build();
+    }
+
+    protected void createUser() throws Exception {
+
         remoteUSMServiceClient.addUser(USERNAME, PASSWORD, new String[]{"admin"}, getUserClaims(), "default", true);
     }
 
