@@ -137,6 +137,8 @@ public class OAuth2ServiceJWTGrantTestCase extends OAuth2ServiceAbstractIntegrat
         identityProviderMgtServiceClient.deleteIdP(issuer);
         resetISConfiguration();
         serverConfigurationManager.restartForcefully();
+        super.init(TestUserMode.SUPER_TENANT_ADMIN);
+        resetCountryOIDCDialect();
     }
 
     @Test(description = "This test case tests the JWT self contained access token generation using password grant "
@@ -601,4 +603,23 @@ public class OAuth2ServiceJWTGrantTestCase extends OAuth2ServiceAbstractIntegrat
                 .removeExternalClaim(OAuth2ServiceAuthCodeGrantOpenIdRequestObjectTestCase.OIDC_CLAIM_DIALECT,
                         COUNTRY_OIDC_CLAIM);
     }
+
+    private void resetCountryOIDCDialect() throws Exception {
+
+        ClaimMetadataManagementServiceClient claimMetadataManagementServiceClient = new ClaimMetadataManagementServiceClient(
+                backendURL, sessionCookie);
+        claimMetadataManagementServiceClient.removeExternalClaim(
+                OAuth2ServiceAuthCodeGrantOpenIdRequestObjectTestCase.OIDC_CLAIM_DIALECT, COUNTRY_NEW_OIDC_CLAIM);
+        ExternalClaimDTO externalClaimDTO = new ExternalClaimDTO();
+        externalClaimDTO.setExternalClaimDialectURI(
+                OAuth2ServiceAuthCodeGrantOpenIdRequestObjectTestCase.OIDC_CLAIM_DIALECT);
+        externalClaimDTO.setMappedLocalClaimURI(COUNTRY_LOCAL_CLAIM_URI);
+        externalClaimDTO.setExternalClaimURI(COUNTRY_OIDC_CLAIM);
+        claimMetadataManagementServiceClient.addExternalClaim(externalClaimDTO);
+        oauthAdminClient = new OauthAdminClient(backendURL, sessionCookie);
+        String[] openidValue = new String[1];
+        openidValue[0] = COUNTRY_OIDC_CLAIM;
+        oauthAdminClient.updateScope(openIdScope, openidValue, null);
+    }
+
 }
