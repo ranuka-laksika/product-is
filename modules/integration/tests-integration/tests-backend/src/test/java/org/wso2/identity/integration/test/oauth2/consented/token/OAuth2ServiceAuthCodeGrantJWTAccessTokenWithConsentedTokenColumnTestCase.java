@@ -73,6 +73,7 @@ public class OAuth2ServiceAuthCodeGrantJWTAccessTokenWithConsentedTokenColumnTes
     public void testInit() throws Exception {
 
         super.initConsentedTokenTest();
+        createUser();
     }
 
     @AfterClass(alwaysRun = true)

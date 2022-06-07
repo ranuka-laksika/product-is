@@ -53,7 +53,7 @@ public class JWTAccessTokenWithConsentedTokenColumnInitializerTestCase extends
         serverConfigurationManager = new ServerConfigurationManager(isServer);
         addConsentedTokenColumn();
         changeISKeystores();
-        serverConfigurationManager.restartForcefully();
+        serverConfigurationManager.restartGracefully();
     }
 
     private void resetISConfiguration() throws Exception {

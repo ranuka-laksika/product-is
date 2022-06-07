@@ -58,6 +58,7 @@ public class OAuth2ServicePasswordGrantJWTAccessTokenWithConsentedTokenColumnTes
     public void setup() throws Exception {
 
         super.initConsentedTokenTest();
+        createUser();
     }
 
     @AfterClass(alwaysRun = true)
@@ -65,6 +66,7 @@ public class OAuth2ServicePasswordGrantJWTAccessTokenWithConsentedTokenColumnTes
 
         deleteApplication();
         removeOAuthApplicationData();
+        removeUser();
         resetVariables();
     }
 
