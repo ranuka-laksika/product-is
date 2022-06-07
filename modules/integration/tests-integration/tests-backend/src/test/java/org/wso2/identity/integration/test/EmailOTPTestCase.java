@@ -145,7 +145,7 @@ public class EmailOTPTestCase extends ISIntegrationTest {
 
         deleteUser();
         deleteApplication();
-
+        resetISConfiguration();
         applicationManagementServiceClient = null;
         ssoConfigServiceClient = null;
         identityProviderMgtServiceClient = null;
@@ -376,6 +376,11 @@ public class EmailOTPTestCase extends ISIntegrationTest {
         claimValues[2] = email;
 
         return claimValues;
+    }
+
+    private void resetISConfiguration() throws Exception {
+
+        serverConfigurationManager.restoreToLastConfiguration(true);
     }
 
     @DataProvider(name = "testConfigProvider")
