@@ -145,7 +145,6 @@ public class EmailOTPTestCase extends ISIntegrationTest {
 
         deleteUser();
         deleteApplication();
-
         applicationManagementServiceClient = null;
         ssoConfigServiceClient = null;
         identityProviderMgtServiceClient = null;
