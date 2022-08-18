@@ -712,6 +712,9 @@
                 Supported versions: IS 5.4.0 onwards
             -->
             <RequestObjectValidator>{{oauth.oidc.extensions.request_object_validator}}</RequestObjectValidator>
+            {% if oauth.oidc.extensions.oauth_authz_request_class is defined %}
+            <OAuthAuthzRequestClass>{{oauth.oidc.extensions.oauth_authz_request_class}}</OAuthAuthzRequestClass>
+            {% endif %}
             <RedirectToPostLogoutUriOnConsentDenial>{{oauth.oidc.redirect_to_post_logout_uri_on_consent_denial}}</RedirectToPostLogoutUriOnConsentDenial>
             {% if oauth.oidc.request_object_enabled is defined %}
             <RequestObjectEnabled>{{oauth.oidc.request_object_enabled}}</RequestObjectEnabled>
@@ -1029,7 +1032,7 @@
 
 	<!--
           If you want to get the total records matching the client query as 'totalResult' for LDAP when filter criteria is given
-          then enable this property value. 
+          then enable this property value.
           Please note that for the request without filtering, LDAP will give items per page as 'totalResult' regardless of this property value.
 
           Default value : false
@@ -1518,6 +1521,11 @@
                    enable="{{cache.authentication_result_cache.enable}}"
                    timeout="{{cache.authentication_result_cache.timeout}}"
                    capacity="{{cache.authentication_result_cache.capacity}}"
+                   isDistributed="false"/>
+            <Cache id="authentication_error_cache" name="AuthenticationErrorCache"
+                   enable="{{cache.authentication_error_cache.enable}}"
+                   timeout="{{cache.authentication_error_cache.timeout}}"
+                   capacity="{{cache.authentication_error_cache.capacity}}"
                    isDistributed="false"/>
             <Cache id="app_info_cache" name="AppInfoCache"
                    enable="{{cache.app_info_cache.enable}}"
