@@ -201,7 +201,9 @@ public class OAuth2RoleClaimTestCase extends OAuth2ServiceAbstractIntegrationTes
         return claimValues;
     }
 
-    public OAuthConsumerAppDTO createApplication(OAuthConsumerAppDTO appDTO) throws Exception {
+    @Override
+    public OAuthConsumerAppDTO createApplication(OAuthConsumerAppDTO appDTO, String serviceProviderName)
+            throws Exception {
 
         OAuthConsumerAppDTO appDtoResult = null;
 
@@ -216,11 +218,11 @@ public class OAuth2RoleClaimTestCase extends OAuth2ServiceAbstractIntegrationTes
             }
         }
         ServiceProvider serviceProvider = new ServiceProvider();
-        serviceProvider.setApplicationName(SERVICE_PROVIDER_NAME);
+        serviceProvider.setApplicationName(serviceProviderName);
         serviceProvider.setDescription(SERVICE_PROVIDER_DESC);
         appMgtclient.createApplication(serviceProvider);
 
-        serviceProvider = appMgtclient.getApplication(SERVICE_PROVIDER_NAME);
+        serviceProvider = appMgtclient.getApplication(serviceProviderName);
 
         ClaimConfig claimConfig = new ClaimConfig();
 
@@ -261,7 +263,7 @@ public class OAuth2RoleClaimTestCase extends OAuth2ServiceAbstractIntegrationTes
             authRequestList.add(opicAuthenticationRequest);
         }
 
-        String passiveSTSRealm = SERVICE_PROVIDER_NAME;
+        String passiveSTSRealm = serviceProviderName;
         if (passiveSTSRealm != null) {
             InboundAuthenticationRequestConfig opicAuthenticationRequest =
                     new InboundAuthenticationRequestConfig();
@@ -270,7 +272,7 @@ public class OAuth2RoleClaimTestCase extends OAuth2ServiceAbstractIntegrationTes
             authRequestList.add(opicAuthenticationRequest);
         }
 
-        String openidRealm = SERVICE_PROVIDER_NAME;
+        String openidRealm = serviceProviderName;
         if (openidRealm != null) {
             InboundAuthenticationRequestConfig opicAuthenticationRequest =
                     new InboundAuthenticationRequestConfig();
