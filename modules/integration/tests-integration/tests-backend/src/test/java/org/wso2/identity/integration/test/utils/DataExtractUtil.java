@@ -18,6 +18,8 @@
 package org.wso2.identity.integration.test.utils;
 
 import org.apache.commons.lang.StringUtils;
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import org.apache.http.HttpResponse;
 import org.apache.http.NameValuePair;
 import org.apache.http.client.utils.URLEncodedUtils;
@@ -40,6 +42,8 @@ import static org.wso2.identity.integration.test.utils.OAuth2Constant.AUTH_CODE_
  * Use to extract data from HttpResponce
  */
 public class DataExtractUtil {
+
+    private static final Log LOG = LogFactory.getLog(DataExtractUtil.class);
 
     /**
      * Extract data from http response with the given keywords
@@ -252,6 +256,57 @@ public class DataExtractUtil {
             }
         }
         rd.close();
+
+        return null;
+    }
+
+    public static List<KeyValue> extractSessionConsentDataFromResponseWithPrint(HttpResponse response,
+                                                                       Map<String, Integer> keyPositionMap)
+            throws IOException {
+
+        boolean lineReached = false;
+        boolean isSessionConsentData = true;
+        List<KeyValue> keyValues = new ArrayList<>();
+        BufferedReader rd = new BufferedReader(new InputStreamReader(response.getEntity()
+                        .getContent()));
+        String line;
+        StringBuilder responseString = new StringBuilder();
+        try {
+            while ((line = rd.readLine()) != null) {
+                responseString.append(line);
+                for (String key : keyPositionMap.keySet()) {
+                    if (line.contains(key)) {
+                        lineReached = true;
+                        if (AUTH_CODE_BODY_ELEMENT.equals(key)) {
+                            isSessionConsentData = false;
+                        }
+                    }
+                    if (lineReached) {
+                        if (!isSessionConsentData) {
+                            if (line.contains("<td>")) {
+                                Pattern p = Pattern.compile("<td>(\\S+)</td>");
+                                Matcher m = p.matcher(line);
+                                if (m.find()) {
+                                    KeyValue keyValue = new KeyValue(AUTH_CODE_BODY_ELEMENT, m.group(1));
+                                    keyValues.add(keyValue);
+                                    return keyValues;
+                                }
+                            }
+                        } else if (line.contains("value")) {
+                            String[] tokens = line.split("\"");
+                            KeyValue keyValue = new KeyValue("name=\"" + OAuth2Constant.SESSION_DATA_KEY_CONSENT + "\"",
+                                    tokens[1]);
+                            keyValues.add(keyValue);
+                            return keyValues;
+                        }
+                    }
+                }
+                responseString.append("\n");
+            }
+            rd.close();
+        } finally {
+            LOG.info("Response: " + responseString);
+        }
 
         return null;
     }
