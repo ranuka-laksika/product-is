@@ -18,8 +18,6 @@
 package org.wso2.identity.integration.test.oauth2;
 
 import org.apache.commons.codec.binary.Base64;
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
 import org.apache.http.Header;
 import org.apache.http.HttpResponse;
 import org.apache.http.NameValuePair;
@@ -66,8 +64,6 @@ public class OAuth2ServiceAuthCodeGrantTestCase extends OAuth2ServiceAbstractInt
     private String authorizationCode;
     private String consumerKey;
     private String consumerSecret;
-
-    private static final Log LOG = LogFactory.getLog(OAuth2ServiceAuthCodeGrantTestCase.class);
 
     private static final String PLAYGROUND_RESET_PAGE = "http://localhost:" + CommonConstants.DEFAULT_TOMCAT_PORT +
             "/playground2/oauth2.jsp?reset=true";
@@ -197,7 +193,6 @@ public class OAuth2ServiceAuthCodeGrantTestCase extends OAuth2ServiceAbstractInt
         Assert.assertNotNull(locationHeader, "Login response header is null");
         EntityUtils.consume(response.getEntity());
 
-        LOG.info("Redirecting to URL: " + locationHeader.getValue());
         response = sendGetRequest(client, locationHeader.getValue());
         // TODO: This fix is done to handle situations where consent page is skipped. Need to identify cause for this
         //  intermittent issue.
@@ -205,7 +200,7 @@ public class OAuth2ServiceAuthCodeGrantTestCase extends OAuth2ServiceAbstractInt
         keyPositionMap.put("name=\"" + OAuth2Constant.SESSION_DATA_KEY_CONSENT + "\"", 1);
         keyPositionMap.put(AUTH_CODE_BODY_ELEMENT, 2);
         List<KeyValue> keyValues =
-                DataExtractUtil.extractSessionConsentDataFromResponseWithPrint(response,
+                DataExtractUtil.extractSessionConsentDataFromResponse(response,
                         keyPositionMap);
         Assert.assertNotNull(keyValues, "SessionDataKeyConsent key value is null");
 
