@@ -139,7 +139,8 @@ public class SelfSignUpConsentTest extends ISIntegrationTest {
     public void testInitialSelfSignUpPage() throws IOException {
 
         HttpClient client = HttpClientBuilder.create().build();
-        String selfRegisterEndpoint = selfRegisterDoEndpoint + "?" + CALLBACK_QUERY_PARAM + "=" + CALLBACK_ENDPOINT;
+        String selfRegisterEndpoint = selfRegisterDoEndpoint + "?" + CALLBACK_QUERY_PARAM + "=" + CALLBACK_ENDPOINT +
+                "&" + USERNAME_QUERY_PARAM + "=" + ADMIN;
         HttpResponse httpResponse = sendGetRequest(client, selfRegisterEndpoint);
         String content = DataExtractUtil.getContentData(httpResponse);
         Assert.assertNotNull(content);
