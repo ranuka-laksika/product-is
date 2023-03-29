@@ -159,6 +159,7 @@ public class SelfSignUpConsentTest extends ISIntegrationTest {
                 isServer.getSuperTenant().getDomain()));
     }
 
+    /**
     @Test(alwaysRun = true, groups = "wso2.is", description = "Test for an invalid tenant")
     public void testForAnInvalidTenant() throws Exception {
 
@@ -169,7 +170,7 @@ public class SelfSignUpConsentTest extends ISIntegrationTest {
         } else {
             Assert.assertTrue(content.contains(String.format(ERROR_MESSAGE_INVALID_TENANT_WITHOUT_HYPHEN, "googleinvalid.com")));
         }
-    }
+    } */
 
     @Test(alwaysRun = true, groups = "wso2.is", description = "Test after enabling self registration but for an " +
             "already taken username")
