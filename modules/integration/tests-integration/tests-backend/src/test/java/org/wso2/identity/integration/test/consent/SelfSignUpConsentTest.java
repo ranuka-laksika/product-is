@@ -77,7 +77,8 @@ public class SelfSignUpConsentTest extends ISIntegrationTest {
     private static final String FINANCIAL = "Financial";
     private static final String ERROR_MESSAGE_SELF_REGISTRATION_DISABLED = "Self registration is disabled for tenant" +
             " - %s";
-    private static final String ERROR_MESSAGE_INVALID_TENANT = "Invalid tenant domain %s";
+    private static final String ERROR_MESSAGE_INVALID_TENANT = "Invalid tenant domain - %s";
+    private static final String ERROR_MESSAGE_INVALID_TENANT_WITHOUT_HYPHEN = "Invalid tenant domain %s";
     private static final String ERROR_MESSAGE_USERNAME_TAKEN = "Username &#39;%s&#39; is already taken. Please pick a " +
             "different username";
 
@@ -163,7 +164,11 @@ public class SelfSignUpConsentTest extends ISIntegrationTest {
 
         String content = doCallSignUpDo("john@googleinvalid.com");
         Assert.assertNotNull(content);
-        Assert.assertTrue(content.contains(String.format(ERROR_MESSAGE_INVALID_TENANT, "googleinvalid.com")));
+        if (content.contains(ERROR_MESSAGE_INVALID_TENANT)) {
+            Assert.assertTrue(content.contains(String.format(ERROR_MESSAGE_INVALID_TENANT, "googleinvalid.com")));
+        } else {
+            Assert.assertTrue(content.contains(String.format(ERROR_MESSAGE_INVALID_TENANT_WITHOUT_HYPHEN, "googleinvalid.com")));
+        }
     }
 
     @Test(alwaysRun = true, groups = "wso2.is", description = "Test after enabling self registration but for an " +
