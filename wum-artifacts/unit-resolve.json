@@ -61,6 +61,7 @@
     "cache.idp_cache_by_auth_property.timeout": "ms",
     "cache.idp_cache_by_hri.timeout": "ms",
     "cache.idp_cache_by_name.timeout": "ms",
+    "cache.device_authorization_grant_cache.timeout": "ms",
     "oauth.jwks_endpoint.connection_timeout": "ms",
     "oauth.jwks_endpoint.read_timeout": "ms",
     "oauth.token.validation.validation_response_jwt_validity": "m",

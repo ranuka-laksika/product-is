@@ -1653,6 +1653,11 @@
                    timeout="{{cache.idp_cache_by_name.timeout}}"
                    capacity="{{cache.idp_cache_by_name.capacity}}"
                    isDistributed="false"/>
+            <Cache id="device_authorization_grant_cache" name="DeviceAuthorizationGrantCache"
+                   enable="{{cache.device_authorization_grant_cache.enable}}"
+                   timeout="{{cache.device_authorization_grant_cache.timeout}}"
+                   capacity="{{cache.device_authorization_grant_cache.capacity}}"
+                   isDistributed="false"/>
             {% for cache in cache.manager %}
              <Cache name="{{cache.name}}"
                     enable="true"

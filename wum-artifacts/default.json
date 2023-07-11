@@ -612,6 +612,9 @@
   "cache.idp_cache_by_name.enable": true,
   "cache.idp_cache_by_name.timeout": "900ms",
   "cache.idp_cache_by_name.capacity": "$ref{cache.default_capacity}",
+  "cache.device_authorization_grant_cache.enable": true,
+  "cache.device_authorization_grant_cache.timeout": "700ms",
+  "cache.device_authorization_grant_cache.capacity": "$ref{cache.default_capacity}",
   "resource_access_control.default_access_allow": false,
   "resource_access_control.introspect.secured": true,
   "resource_access_control.introspect.permissions": [
