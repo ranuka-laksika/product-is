@@ -1,0 +1,4 @@
+# Update 7645
+# This contains the database changes required to be applied for update 7645
+
+ALTER TABLE IDN_OAUTH2_DEVICE_FLOW ADD SUBJECT_IDENTIFIER VARCHAR(255);
