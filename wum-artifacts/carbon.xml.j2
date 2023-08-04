@@ -427,6 +427,9 @@
       Enable following config to allow Emails as usernames.
     -->
     <EnableEmailUserName>{{tenant_mgt.enable_email_domain | default('false')}}</EnableEmailUserName>
+    {% if tenant_mgt.disable_email_domain_validation is defined %}
+      <DisableEmailUserNameValidation>{{tenant_mgt.disable_email_domain_validation}}</DisableEmailUserNameValidation>
+    {% endif %}
     {% if password_trim.enable is defined %}
       <EnablePasswordTrim>{{password_trim.enable}}</EnablePasswordTrim>
     {% endif %}
@@ -800,4 +803,37 @@
       {% if sts.time_to_live is defined %}
       <STSTimeToLive>{{sts.time_to_live}}</STSTimeToLive>
       {% endif %}
+
+    <!-- Configure disable/enable shutdown and restart from the Management Console UI -->
+     <disableShutdownRestartFromUI>
+        <disableShutdown>{{server.disable_shutdown_from_ui | default('false')}}</disableShutdown>
+        <disableRestart>{{server.disable_restart_from_ui | default('false')}}</disableRestart>
+     </disableShutdownRestartFromUI>
+     {% if correlation_logs is defined %}
+     <CorrelationLogs>
+         <enable>{{correlation_logs.enable}}</enable>
+         <components>{% for component in correlation_logs.components %}{{component}}{{"," if not loop.last}}{% endfor%}</components>
+         {% if correlation_logs.denied_threads is defined %}
+         <deniedThreads>{% for thread in correlation_logs.denied_threads %}{{thread}}{{"," if not loop.last}}{% endfor %}</deniedThreads>
+         {% endif %}
+         {% if correlation_logs.component_configs is defined %}
+         <componentConfigs>
+             {% for component in correlation_logs.component_configs %}
+             <{{component.type}}>
+                 {% for k, v in component.items() %}
+                 {% if k != "type" %}
+                 {% if v is sequence and v is not string and v is not mapping %}
+                 <{{k}}>{% for p in v %}{{p}}{{"," if not loop.last}}{% endfor %}</{{k}}>
+                 {% else %}
+                 <{{k}}>{{v}}</{{k}}>
+                 {% endif %}
+                 {% endif %}
+                 {% endfor %}
+             </{{component.type}}>
+             {% endfor %}
+         </componentConfigs>
+         {% endif %}
+     </CorrelationLogs>
+     {% endif %}
+
 </Server>
