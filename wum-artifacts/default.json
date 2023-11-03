@@ -409,6 +409,7 @@
   "passive_sts.slo.host_name_verification": true,
   "passive_sts.endpoints.idp": "$ref{server.base_path}/passivests",
   "passive_sts.endpoints.retry": "$ref{server.base_path}/authenticationendpoint/retry.do",
+  "passive_sts.enable_logout_wreply_validation": false,
   "entitlement.thrift.enable": false,
   "entitlement.thrift.receiver_port": "${Ports.ThriftEntitlementReceivePort}",
   "entitlement.thrift.client_timeout": "10s",
