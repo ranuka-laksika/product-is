@@ -1165,6 +1165,8 @@
   "identity_mgt.login_identifiers.primary_claim" : "http://wso2.org/claims/username",
 
   "show_pending_user_information.enable": false,
+
+  "replace_amr_value_with_idp_sent_values.enable": false,
   
-  "common_auth_caller_path.enable_common_auth_caller_path_validation": true
+  "common_auth_caller_path.enable_common_auth_caller_path_validation": false
 }
