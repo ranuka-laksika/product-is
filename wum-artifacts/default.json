@@ -1166,5 +1166,7 @@
 
   "show_pending_user_information.enable": false,
 
-  "replace_amr_value_with_idp_sent_values.enable": false
+  "replace_amr_value_with_idp_sent_values.enable": false,
+  
+  "common_auth_caller_path.enable_common_auth_caller_path_validation": false
 }
