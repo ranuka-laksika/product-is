@@ -74,20 +74,20 @@
         {
           "name": "sso.login.recaptcha.enable.always",
           "value": "false",
-          "displayName": "Always prompt reCaptcha",
-          "description": "Always prompt reCaptcha verification during SSO login flow."
+          "displayName": "Enable captcha always",
+          "description": "Enable captcha verification always during SSO login"
         },
         {
           "name": "sso.login.recaptcha.enable",
           "value": "false",
-          "displayName": "Prompt reCaptcha after max failed attempts",
-          "description": "Prompt reCaptcha verification during SSO login flow only after the max failed attempts exceeded."
+          "displayName": "Enable captcha after the Max failed attempts",
+          "description": "Enable captcha verification during SSO login after allowed number of failed attempts"
         },
         {
           "name": "sso.login.recaptcha.on.max.failed.attempts",
           "value": "3",
-          "displayName": "Max failed attempts for reCaptcha",
-          "description": "Number of failed attempts allowed without prompting reCaptcha verification."
+          "displayName": "Max failed attempts",
+          "description": "Number of failed attempts allows without showing the captcha"
         }
       ]
     }
