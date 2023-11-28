@@ -1157,5 +1157,7 @@
 
   "replace_amr_value_with_idp_sent_values.enable": false,
   
-  "common_auth_caller_path.enable_common_auth_caller_path_validation": false
+  "common_auth_caller_path.enable_common_auth_caller_path_validation": false,
+
+  "otp_backup_codes.use_identity_claim": false
 }
