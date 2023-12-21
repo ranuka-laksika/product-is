@@ -1171,6 +1171,8 @@
   
   "common_auth_caller_path.enable_common_auth_caller_path_validation": false,
 
+  "authentication.skip_local_user_search_for_authentication_flow_handlers": false,
+
   "otp_backup_codes.use_identity_claim": false,
   "database.registry_db.url" : "jdbc:h2:./repository/database/WSO2CARBON_DB;DB_CLOSE_ON_EXIT=FALSE;LOCK_TIMEOUT=60000",
   "database.registry_db.username" : "wso2carbon",
