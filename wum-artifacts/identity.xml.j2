@@ -2461,6 +2461,7 @@
             {% else %}
             <EnableX5TInResponse>true</EnableX5TInResponse>
             {% endif %}
+            <IsThumbprintHexifyRequired>{{oauth.jwks_endpoint.is_thumbprint_hexify_required}}</IsThumbprintHexifyRequired>
         </JWKSEndpoint>
     </JWTValidatorConfigs>
 
