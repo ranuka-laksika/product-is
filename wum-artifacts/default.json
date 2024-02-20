@@ -1137,7 +1137,7 @@
   "authentication.pii_controller.po_box": "change-me",
   "authentication.pii_controller.postal_code": "change-me",
   "authentication.pii_controller.street_address": "change-me",
-  "bps_database.config.url": "jdbc:h2:file:./repository/database/jpadb;DB_CLOSE_ON_EXIT\u003dFALSE",
+  "bps_database.config.url": "jdbc:h2:file:./repository/database/jpadb;DB_CLOSE_ON_EXIT\u003dFALSE;MVCC\u003dTRUE",
   "bps_database.config.username": "wso2carbon",
   "bps_database.config.password": "wso2carbon",
   "bps_database.config.driver": "org.h2.Driver",
