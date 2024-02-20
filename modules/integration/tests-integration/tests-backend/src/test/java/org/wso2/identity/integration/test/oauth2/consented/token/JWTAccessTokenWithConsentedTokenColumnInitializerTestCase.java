@@ -75,7 +75,7 @@ public class JWTAccessTokenWithConsentedTokenColumnInitializerTestCase extends
             try {
                 H2DataBaseManager dbManager =
                         new H2DataBaseManager("jdbc:h2:" + ServerConfigurationManager.getCarbonHome() + "/repository"
-                                + "/database/WSO2IDENTITY_DB;" + "DB_CLOSE_ON_EXIT=FALSE",
+                                + "/database/WSO2IDENTITY_DB;" + "DB_CLOSE_ON_EXIT=FALSE;AUTO_SERVER=TRUE",
                                 "wso2carbon", "wso2carbon");
                 log.info("Connected to the H2 Database.");
                 connectedToH2DB = true;
@@ -108,7 +108,7 @@ public class JWTAccessTokenWithConsentedTokenColumnInitializerTestCase extends
             try {
                 H2DataBaseManager dbManager =
                         new H2DataBaseManager("jdbc:h2:" + ServerConfigurationManager.getCarbonHome() + "/repository"
-                                + "/database/WSO2IDENTITY_DB;" + "DB_CLOSE_ON_EXIT=FALSE",
+                                + "/database/WSO2IDENTITY_DB;" + "DB_CLOSE_ON_EXIT=FALSE;AUTO_SERVER=TRUE",
                                 "wso2carbon", "wso2carbon");
                 log.info("Connected to the H2 Database.");
                 connectedToH2DB = true;
