@@ -121,6 +121,7 @@
     "127.0.0.1:4000"
   ],
   "clustering.local_member_port": "4000",
+  "clustering.skip_cluster_initialization_on_failure": false,
   "database_configuration.enable_h2_console": false,
   "wsdl.skip_null_elements": false,
   "database.shared_db.id": "SHARED_DB",
