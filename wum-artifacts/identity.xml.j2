@@ -883,6 +883,13 @@
         -->
         <RemoveUsernameFromIntrospectionResponseForAppTokens>{{oauth.remove_username_from_introspection_response_for_app_tokens}}</RemoveUsernameFromIntrospectionResponseForAppTokens>
 
+        <!-- Configuration for allowing users to hexify the x5t parameter in JWT token -->
+        {% if oauth.jwt_x5t_hexify_required is defined %}
+        <JWTX5tHexifyingRequired>{{oauth.jwt_x5t_hexify_required}}</JWTX5tHexifyingRequired>
+        {% else %}
+        <JWTX5tHexifyingRequired>true</JWTX5tHexifyingRequired>
+        {% endif %}
+
         {% if oauth.allowed_scopes is defined %}
         <!-- Configuration to pass a list of scopes which are allowed without any validation. -->
         <AllowedScopes>
