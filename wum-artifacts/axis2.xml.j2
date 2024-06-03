@@ -552,6 +552,13 @@
             is the address to which this member is bound to.
         -->
         <!--
+            True if, needed to start up the server even on a cluster initialization failure. This config is specifically
+            added to avoid the node shutting down happens due to a hazelcast serialization issue. With this enabled node
+            will continue to start, without joining the cluster.
+            Public git issue: https://github.com/wso2/product-is/issues/15985
+        -->
+        <parameter name="skipClusterInitializationOnFailure">{{clustering.skip_cluster_initialization_on_failure}}</parameter>
+        <!--
         <parameter name="localMemberBindAddress">127.0.0.1</parameter>
         -->
         <!--
