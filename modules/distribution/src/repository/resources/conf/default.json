@@ -24,6 +24,5 @@
   "log_correlation.header_config": "{'activityid':'Correlation-ID'}",
 
   "monitoring.jmx.rmi_server_start": false,
-  "product.version" : "${product.version}",
-  "request_parameters.allow_sensitive_data_in_url": true
+  "product.version" : "${product.version}"
 }
