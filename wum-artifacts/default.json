@@ -1192,5 +1192,7 @@
 
   "user_store_commons.enable_circuit_breaker_for_user_stores": true,
   "user_store_commons.max_connection_retry_count": "5",
-  "user_store_commons.min_connection_retry_delay_in_milli_seconds": "60000"
+  "user_store_commons.min_connection_retry_delay_in_milli_seconds": "60000",
+
+  "request_parameters.allow_sensitive_data_in_url": true
 }
