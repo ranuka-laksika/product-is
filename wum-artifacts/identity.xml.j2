@@ -2506,6 +2506,12 @@
             {% else %}
             <IsThumbprintHexifyRequired>true</IsThumbprintHexifyRequired>
             {% endif %}
+            <!-- Configuration for allowing users to enable x5c parameter in JWKS response -->
+            {% if oauth.jwks_endpoint.enable_x5c_in_response is defined %}
+            <EnableX5CInResponse>{{oauth.jwks_endpoint.enable_x5c_in_response}}</EnableX5CInResponse>
+            {% else %}
+            <EnableX5CInResponse>true</EnableX5CInResponse>
+            {% endif %}
         </JWKSEndpoint>
     </JWTValidatorConfigs>
 
