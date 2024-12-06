@@ -990,6 +990,9 @@
         {% if saml.metadata.ignore_name_id_policy_if_unspecified is defined %}
         <SAML2AuthnRequestNameIdPolicyIgnoredIfUnspecified>{{saml.metadata.ignore_name_id_policy_if_unspecified}}</SAML2AuthnRequestNameIdPolicyIgnoredIfUnspecified>
         {% endif %}
+        {% if saml.return_valid_name_id_format is defined %}
+        <ReturnValidNameIDFormat>{{saml.return_valid_name_id_format}}</ReturnValidNameIDFormat>
+        {% endif %}
     </SSOService>
 
     <Consent>
