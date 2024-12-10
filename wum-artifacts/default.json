@@ -349,6 +349,7 @@
   "oauth.oidc.extensions.id_token_builder": "org.wso2.carbon.identity.openidconnect.DefaultIDTokenBuilder",
   "oauth.oidc.claims.enable_oidc_dialect": false,
   "oauth.oidc.claims.enable_unmapped_user_attributes": false,
+  "oauth.oidc.claims.enable_multi_valued_address": true,
   "oauth.oidc.id_token.signature_algorithm": "SHA256withRSA",
   "oauth.oidc.id_token.issuer": "$ref{oauth.endpoints.oauth2_token_url}",
   "oauth.oidc.extensions.claim_callback_handler": "org.wso2.carbon.identity.openidconnect.SAMLAssertionClaimsCallback",
