@@ -380,6 +380,7 @@
   "oauth.oidc.redirect_to_post_logout_uri_on_consent_denial": true,
   "oauth.load_sub_from_sp_claim_config": false,
   "AdaptiveAuth.LimitScriptEngineCreation": false,
+  "AdaptiveAuth.AllowCookieValidationWithPrimaryKeyStore": false,
   "saml.entity_id": "${carbon.host}",
   "saml.attribute_claim_dialect": "http://wso2.org/claims",
   "saml.slo.retry_attempts": "5",
