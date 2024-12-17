@@ -930,7 +930,6 @@
 
     <AdaptiveAuth>
         <LimitScriptEngineCreation>{{AdaptiveAuth.LimitScriptEngineCreation}}</LimitScriptEngineCreation>
-        <AllowCookieValidationWithPrimaryKeyStore>{{AdaptiveAuth.AllowCookieValidationWithPrimaryKeyStore}}</AllowCookieValidationWithPrimaryKeyStore>
     </AdaptiveAuth>
 
     <MultifactorAuthentication>
@@ -2543,6 +2542,8 @@
             </BasicAuthentication>
         </EventPublisher>
         <!--End of default configs for event publisher-->
+
+        <AllowCookieValidationWithPrimaryKeyStore>{{authentication.adaptive.allow_cookie_validation_with_primary_keystore}}</AllowCookieValidationWithPrimaryKeyStore>
 
         <AsyncSequenceExecutorPoolSize>{{authentication.adaptive.async_executer_pool_size}}</AsyncSequenceExecutorPoolSize>
         <MaxTotalConnections>{{authentication.adaptive.http_connections.max}}</MaxTotalConnections>
