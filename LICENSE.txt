@@ -284,7 +284,7 @@ org.wso2.carbon.event.output.adapter.sms_5.2.24.jar                             
 org.wso2.carbon.sts.ui_5.5.1.jar                                                                    bundle         apache2
 org.wso2.carbon.event.publisher.core_5.2.24.jar                                                     bundle         apache2
 org.wso2.carbon.identity.workflow.impl.stub_5.4.0.jar                                               bundle         apache2
-org.apache.mina.core_2.0.19.jar                                                                     bundle         apache2
+org.apache.mina.core_2.1.10.jar                                                                     bundle         apache2
 org.wso2.carbon.metrics.common_1.3.7.jar                                                            bundle         apache2
 org.wso2.carbon.tenant.keystore.mgt_4.8.1.jar                                                       bundle         apache2
 org.objectweb.asm.all_5.2.0.jar                                                                     bundle         asm
