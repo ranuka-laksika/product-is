@@ -906,7 +906,6 @@
   "authentication.authenticator.sms_otp.parameters.CaptureAndUpdateMobileNumber": true,
   "authentication.authenticator.sms_otp.parameters.SendOTPDirectlyToMobile": false,
   "authentication.authenticator.sms_otp.parameters.redirectToMultiOptionPageOnFailure": false,
-  "authentication.authenticator.sms_otp.parameters.TokenExpiryTime": "300",
   "authentication.authenticator.totp.name": "totp",
   "authentication.authenticator.totp.enable": true,
   "authentication.authenticator.totp.parameters.useEventHandlerBasedEmailSender": true,
