@@ -378,6 +378,7 @@
   "oauth.oidc.request_object_builder.request_param_value_builder.enabled": true,
   "oauth.oidc.request_object_builder.request_param_value_builder.class": "org.wso2.carbon.identity.openidconnect.RequestParamRequestObjectBuilder",
   "oauth.oidc.redirect_to_post_logout_uri_on_consent_denial": true,
+  "oauth.oidc.logout_params.use_client_id": false,
   "oauth.load_sub_from_sp_claim_config": false,
   "AdaptiveAuth.LimitScriptEngineCreation": false,
   "saml.entity_id": "${carbon.host}",
