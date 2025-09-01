@@ -700,6 +700,7 @@
   "oauth.jwks_endpoint.read_timeout": "1s",
   "oauth.jwks_endpoint.size_limit_bytes": "51200",
   "oauth.jwks_endpoint.add_previous_version_kid" : false,
+  "oauth.jwt.enable_stored_username_as_default_subject": false,
   "authentication.adaptive.event_publisher.authentication_type": "basic",
   "authentication.adaptive.async_executer_pool_size": "5",
   "authentication.adaptive.http_connections.max": "20",
@@ -1177,7 +1178,7 @@
   "show_pending_user_information.enable": false,
 
   "replace_amr_value_with_idp_sent_values.enable": false,
-  
+
   "common_auth_caller_path.enable_common_auth_caller_path_validation": false,
 
   "authentication.skip_local_user_search_for_authentication_flow_handlers": false,
