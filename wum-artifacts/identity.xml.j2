@@ -921,8 +921,8 @@
         <!-- Configuration to enable setting local IDP generated AMR values with the values sent by the used idp. -->
         <ReplaceDefaultAMRValuesWithIDPSentValues>{{replace_amr_value_with_idp_sent_values.enable}}</ReplaceDefaultAMRValuesWithIDPSentValues>
 
-        {% if oauth.jwt.renew_token_without_revoking_existing is defined %}
         <JWT>
+            {% if oauth.jwt.renew_token_without_revoking_existing is defined %}
             <RenewTokenWithoutRevokingExisting>
                 <Enable>{{oauth.jwt.renew_token_without_revoking_existing.enable}}</Enable>
                 {% if oauth.jwt.renew_token_without_revoking_existing.allowed_grant_types is defined %}
@@ -933,9 +933,12 @@
                 </AllowedGrantTypes>
                 {% endif %}
             </RenewTokenWithoutRevokingExisting>
+            {% endif %}
+            {% if oauth.jwt.enable_stored_username_as_default_subject is defined %}
+            <EnableStoredUsernameAsDefaultSubject>{{oauth.jwt.enable_stored_username_as_default_subject}}</EnableStoredUsernameAsDefaultSubject>
+            {% endif %}
         </JWT>
-        {% endif %}
-	
+
 	{% if oauth.enable_typ_field_in_jwt_access_token_header is defined %}
         <EnableTypFieldInJWTAccessTokenHeader>{{oauth.enable_typ_field_in_jwt_access_token_header}}</EnableTypFieldInJWTAccessTokenHeader>
         {% endif %}
