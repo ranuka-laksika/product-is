@@ -1207,6 +1207,7 @@
     "WebappAdmin",
     "FileDownloadService",
     "FileUploadService",
-    "LoginStatisticsAdmin"
+    "LoginStatisticsAdmin",
+    "ModuleAdminService"
   ]
 }
