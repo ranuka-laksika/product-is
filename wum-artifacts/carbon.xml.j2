@@ -846,4 +846,14 @@
         <maxConnectionRetryCount>{{user_store_commons.max_connection_retry_count}}</maxConnectionRetryCount>
         <minConnectionRetryDelayInMilliSeconds>{{user_store_commons.min_connection_retry_delay_in_milli_seconds}}</minConnectionRetryDelayInMilliSeconds>
     </UserStore>
+
+    <DeniedAdminServices>
+    <!-- Do not change the deny_list to change the denied service list. Instead 
+     add the exceptions_to_deny_list to enable any disabled service.-->
+        {% for service in admin_service.deny_list %}
+        {% if !admin_service.exceptions_to_deny_list.contains(service) %}
+        <Service>{{service}}</Service>
+        {% endif %}
+        {% endfor %}
+    </DeniedAdminServices>
 </Server>

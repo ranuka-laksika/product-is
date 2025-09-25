@@ -1201,5 +1201,13 @@
 
   "request_parameters.allow_sensitive_data_in_url": true,
 
-  "authenticationendpoint.ui.disable_browser_back_forward_button" : false
+  "authenticationendpoint.ui.disable_browser_back_forward_button" : false,
+  "admin_service.deny_list": [
+    "CarbonAppUploader",
+    "WebappAdmin",
+    "FileDownloadService",
+    "FileUploadService",
+    "LoginStatisticsAdmin",
+    "ModuleAdminService"
+  ]
 }
