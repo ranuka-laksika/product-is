@@ -846,4 +846,10 @@
         <maxConnectionRetryCount>{{user_store_commons.max_connection_retry_count}}</maxConnectionRetryCount>
         <minConnectionRetryDelayInMilliSeconds>{{user_store_commons.min_connection_retry_delay_in_milli_seconds}}</minConnectionRetryDelayInMilliSeconds>
     </UserStore>
+
+    <DeniedAdminServices>
+        {% for service in admin_service.deny_list %}
+        <Service>{{service}}</Service>
+        {% endfor %}
+    </DeniedAdminServices>
 </Server>
