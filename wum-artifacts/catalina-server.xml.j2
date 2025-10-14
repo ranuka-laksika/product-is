@@ -22,6 +22,14 @@
 
     <Service className="org.wso2.carbon.tomcat.ext.service.ExtendedStandardService" name="Catalina">
 
+       {% for transport in custom_transport %}
+       <Connector
+           {% for property_name,property_value in transport.properties.items() %}
+               {{property_name}}="{{property_value}}"
+           {% endfor %}
+       >
+       </Connector>
+      {% endfor %}
        <!--
             optional attributes:
             proxyPort="80"
@@ -123,6 +131,7 @@
                         prefix="http_access_" suffix=".log" pattern="{{http_access_log.pattern}}"/>
                     {% endif %}
                 {% endif %}
+                <Valve className="org.wso2.carbon.extension.identity.x509Certificate.valve.X509CertificateAuthenticationValve"/>
                 <Valve
                     className="org.wso2.carbon.tomcat.ext.valves.CarbonStuckThreadDetectionValve"
                     threshold="{{catalinaValves.CarbonStuckThreadDetectionValve.threshold | default('600')}}"
