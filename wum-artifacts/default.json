@@ -928,6 +928,7 @@
   "authentication.authenticator.x509_certificate.enable": true,
   "authentication.authenticator.x509_certificate.parameters.AuthenticationEndpoint": "https://localhost:8443/x509-certificate-servlet",
   "authentication.authenticator.x509_certificate.parameters.username": "CN",
+  "x509.enable_certificate_authentication_valve": false,
   "x509.request_header_name": "X-SSL-CERT",
   "x509.request_header_encoded": false,
   "identity_mgt.events.thread_pool_size": "10",
