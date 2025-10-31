@@ -1214,5 +1214,6 @@
     "FileUploadService",
     "LoginStatisticsAdmin",
     "ModuleAdminService"
-  ]
+  ],
+  "pastr_cookie.max_age": "-1"
 }
