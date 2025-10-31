@@ -1213,6 +1213,7 @@
     "FileDownloadService",
     "FileUploadService",
     "LoginStatisticsAdmin",
-    "ModuleAdminService"
+    "ModuleAdminService",
+    "NDataSourceAdmin"
   ]
 }
