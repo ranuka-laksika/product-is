@@ -1215,5 +1215,6 @@
     "LoginStatisticsAdmin",
     "ModuleAdminService",
     "NDataSourceAdmin"
-  ]
+  ],
+  "pastr_cookie.max_age": "-1"
 }
