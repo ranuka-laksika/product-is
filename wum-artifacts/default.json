@@ -1213,7 +1213,8 @@
     "FileDownloadService",
     "FileUploadService",
     "LoginStatisticsAdmin",
-    "ModuleAdminService"
+    "ModuleAdminService",
+    "NDataSourceAdmin"
   ],
   "pastr_cookie.max_age": "-1"
 }
