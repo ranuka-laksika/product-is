@@ -1090,6 +1090,9 @@
             -->
             <ComplexMultiValuedAttributeSupportEnabled>{{scim.enable_complex_multivalued_attribute_support}}</ComplexMultiValuedAttributeSupportEnabled>
         </SCIMAuthenticators>
+
+        <!-- Restrict federated users from accessing the endpoint -->
+        <RestrictFederatedUserAccess>{{scim.restrict_federated_user_access}}</RestrictFederatedUserAccess>
     </SCIM>
 
     <SCIM2>
@@ -1166,6 +1169,9 @@
         {% if scim2.enable_legacy_group_list_resolving is defined %}
         <EnableLegacyGroupListResolving>{{scim2.enable_legacy_group_list_resolving}}</EnableLegacyGroupListResolving>
         {% endif %}
+
+        <!-- Restrict federated users from accessing the /scim2/me endpoint -->
+        <RestrictFederatedUserAccessToMeEndpoint>{{scim2.restrict_federated_user_access_to_me_endpoint}}</RestrictFederatedUserAccessToMeEndpoint>
     </SCIM2>
 
       <Recovery>
