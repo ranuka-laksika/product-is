@@ -506,6 +506,7 @@
   "identity_mgt_account_suspension.use_identity_claims": true,
   "identity_mgt.forced_challenge_questions.enable_forced_challenge_questions": false,
   "identity_mgt.challenge_questions.min_required_answers": "",
+  "identity_mgt.challenge_questions.skip_sending_questions_in_url": false,
   "sp_role_management.return_only_mapped_local_roles": false,
   "idp_role_management.return_manually_added_local_roles": false,
   "outbound_provisioning_management.reset_provisioning_entities_on_config_update": true,
