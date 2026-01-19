@@ -2612,6 +2612,11 @@
 
         <!--Timeout in milliseconds for the waiting external calls-->
         <LongWaitTimeout>{{authentication.adaptive.long_wait.timout}}</LongWaitTimeout>
+
+        <DynamicPrompts>
+            <!-- Handle browser back navigation in dynamic prompt authentication flows -->
+            <HandleBrowserBack>{{authentication.adaptive.dynamic_prompts.browser_back}}</HandleBrowserBack>
+        </DynamicPrompts>
     </AdaptiveAuth>
 
     <!--Intermediate certificate validation for certificate based requests-->
