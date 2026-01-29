@@ -54,6 +54,7 @@
                                 <!--<suiteXmlFile>src/test/resources/testng-server-mgt.xml</suiteXmlFile>-->
                                 <suiteXmlFile>src/test/resources/testng.xml</suiteXmlFile>
                             </suiteXmlFiles>
+                            <failIfNoTests>true</failIfNoTests>
 
                             <classpathDependencyExcludes>
                                 <classpathDependencyExclude>org.ops4j.pax.logging:pax-logging-api
@@ -141,6 +142,7 @@
                                 <!--<suiteXmlFile>src/test/resources/testng-server-mgt.xml</suiteXmlFile>-->
                                 <suiteXmlFile>src/test/resources/testng.xml</suiteXmlFile>
                             </suiteXmlFiles>
+                            <failIfNoTests>true</failIfNoTests>
 
                             <classpathDependencyExcludes>
                                 <classpathDependencyExclude>org.ops4j.pax.logging:pax-logging-api
