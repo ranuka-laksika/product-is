@@ -382,6 +382,7 @@
   "oauth.load_sub_from_sp_claim_config": false,
   "oauth.enable_legacy_session_bound_token_behaviour": true,
   "oauth.allow_session_bound_tokens_after_idle_session_expiry": false,
+  "oauth.callback.enforce_literal_characters": false,
   "AdaptiveAuth.LimitScriptEngineCreation": false,
   "saml.entity_id": "${carbon.host}",
   "saml.attribute_claim_dialect": "http://wso2.org/claims",
