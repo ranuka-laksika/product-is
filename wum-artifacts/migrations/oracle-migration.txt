@@ -3,8 +3,8 @@
 
 ALTER TABLE IDN_OAUTH2_DEVICE_FLOW ADD SUBJECT_IDENTIFIER VARCHAR(255);
 
-# Update 7646
-# This contains the database changes required to be applied for update 7646 - Fix Oracle INSERT syntax for IDN_CONFIG_TYPE
+# Update 18284
+# This contains the database changes required to be applied for update 18284 - Fix Oracle INSERT syntax for IDN_CONFIG_TYPE
 
 INSERT ALL
 INTO IDN_CONFIG_TYPE (ID, NAME, DESCRIPTION) VALUES ('9ab0ef95-13e9-4ed5-afaf-d29bed62f7bd', 'IDP_TEMPLATE', 'Template type to uniquely identify IDP templates')
