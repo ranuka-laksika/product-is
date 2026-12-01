@@ -113,7 +113,7 @@ jobs:
       - name: Checkout target repository (docs-is)
         uses: actions/checkout@v4
         with:
-          repository: wso2/docs-is
+          repository: ranuka-laksika/docs-is
           token: ${{ secrets.DOC_FIXING_AGENT_GITHUB_TOKEN }}
           path: docs-is
           fetch-depth: 0
@@ -196,7 +196,7 @@ jobs:
 
       # Trusted step: the push + PR happen HERE, not inside the agent.
       # The token is exposed only in this step's env and the push destination is
-      # hard-coded to wso2/docs-is, so untrusted issue text / prompt injection in
+      # hard-coded to ranuka-laksika/docs-is, so untrusted issue text / prompt injection in
       # the agent step can neither read the credential nor redirect it. The
       # docs-is checkout keeps persist-credentials:false (no token on disk).
       - name: Push docs-is fix branch and open PR (trusted)
@@ -217,11 +217,11 @@ jobs:
             exit 0
           fi
 
-          echo "Pushing '$BRANCH' to wso2/docs-is and opening a PR..."
+          echo "Pushing '$BRANCH' to ranuka-laksika/docs-is and opening a PR..."
           # Token used inline only; never written into .git/config.
-          git push "https://x-access-token:${GH_TOKEN}@github.com/wso2/docs-is.git" "HEAD:${BRANCH}"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/ranuka-laksika/docs-is.git" "HEAD:${BRANCH}"
 
-          gh pr create --repo wso2/docs-is --base master --head "$BRANCH" \
+          gh pr create --repo ranuka-laksika/docs-is --base master --head "$BRANCH" \
             --title "Docs fix for product-is#${ISSUE_NUMBER}" \
             --body "Automated documentation fix for wso2/product-is#${ISSUE_NUMBER}. Requires human review before merge." \
             || echo "Could not create PR (it may already exist for '$BRANCH')."
