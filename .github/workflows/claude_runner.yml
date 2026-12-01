@@ -194,6 +194,38 @@ jobs:
             --allowedTools "Bash(git:*),Bash(mkdocs:*),Bash(python3:*),Bash(pip3:*),mcp__github__create_pull_request,mcp__github__get_issue,mcp__github__search_pull_requests,mcp__github__list_branches,Edit,Read,Write,mcp__github__update_issue,mcp__github__create_branch,mcp__github__add_issue_comment,mcp__github__get_file_contents"
             --model claude-sonnet-4-5-20250929
 
+      # Trusted step: the push + PR happen HERE, not inside the agent.
+      # The token is exposed only in this step's env and the push destination is
+      # hard-coded to wso2/docs-is, so untrusted issue text / prompt injection in
+      # the agent step can neither read the credential nor redirect it. The
+      # docs-is checkout keeps persist-credentials:false (no token on disk).
+      - name: Push docs-is fix branch and open PR (trusted)
+        env:
+          GH_TOKEN: ${{ secrets.DOC_FIXING_AGENT_GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          cd "$DOCS_IS_PATH"
+
+          BRANCH=$(git rev-parse --abbrev-ref HEAD)
+          if [ -z "$BRANCH" ] || [ "$BRANCH" = "master" ] || [ "$BRANCH" = "HEAD" ]; then
+            echo "No fix branch was created by Claude (on '$BRANCH'); nothing to push."
+            exit 0
+          fi
+
+          if [ -z "$(git log origin/master..HEAD --oneline 2>/dev/null)" ]; then
+            echo "Branch '$BRANCH' has no new commits over origin/master; nothing to push."
+            exit 0
+          fi
+
+          echo "Pushing '$BRANCH' to wso2/docs-is and opening a PR..."
+          # Token used inline only; never written into .git/config.
+          git push "https://x-access-token:${GH_TOKEN}@github.com/wso2/docs-is.git" "HEAD:${BRANCH}"
+
+          gh pr create --repo wso2/docs-is --base master --head "$BRANCH" \
+            --title "Docs fix for product-is#${ISSUE_NUMBER}" \
+            --body "Automated documentation fix for wso2/product-is#${ISSUE_NUMBER}. Requires human review before merge." \
+            || echo "Could not create PR (it may already exist for '$BRANCH')."
+
       - name: Get next queued issue
         id: get_next_queued
         env:
